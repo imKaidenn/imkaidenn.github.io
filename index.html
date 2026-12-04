@@ -3,49 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kaiden · UGC Creator</title>
-<meta name="description" content="Kaiden — UGC creator for AI and language-learning apps.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>Kaiden · UGC Creator for AI &amp; Language-Learning Apps</title>
+<meta name="description" content="Kaiden — UGC creator for AI and language-learning apps. Worked with Stimuler and Praktika.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Kaiden · UGC Creator">
+<meta property="og:description" content="Short-form UGC for AI and language-learning apps.">
+<meta property="og:url" content="https://kaiden.space/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kaiden.space/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23c6ff3d'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='700' text-anchor='middle' fill='%230b0b0f'%3EK%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b0b0f;--card:#15151c;--line:#26262f;--text:#f2f2f5;--muted:#9a9aa8;--accent:#c6ff3d}
+:root{--bg:#0b0b0f;--card:#15151c;--line:#26262f;--text:#f2f2f5;--muted:#a3a3b2;--accent:#c6ff3d;--head:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:56px 20px}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 50% -10%,rgba(198,255,61,.12),transparent 70%);pointer-events:none}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:16px/1.5 var(--body);min-height:100vh;display:flex;justify-content:center;padding:48px 20px 32px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 50% -10%,rgba(198,255,61,.13),transparent 70%);pointer-events:none}
 main{width:100%;max-width:440px;position:relative}
-.avatar{width:96px;height:96px;border-radius:50%;background:var(--accent);color:#0b0b0f;display:grid;place-items:center;font:700 44px "Space Grotesk";margin-bottom:22px}
-h1{font:700 40px/1 "Space Grotesk";letter-spacing:-1px}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font:700 40px var(--head);margin-bottom:22px;box-shadow:0 0 0 6px rgba(198,255,61,.12)}
+h1{font:700 clamp(36px,10vw,44px)/1 var(--head);letter-spacing:-1px}
 h1 span{color:var(--accent)}
-.role{color:var(--muted);margin:10px 0 18px;font-size:16px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
-.tag{font-size:13px;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--muted)}
-.label{font:600 12px "Space Grotesk";letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:28px 0 12px}
-.brands{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.brand{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font:600 17px "Space Grotesk"}
-.brand small{display:block;font:400 12px Inter;color:var(--muted);margin-top:4px}
-a.link{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;color:var(--text);text-decoration:none;font-weight:500;transition:.2s}
-a.link:hover{border-color:var(--accent);transform:translateY(-2px)}
-a.link span{color:var(--accent);font-size:18px}
-a.cta{background:var(--accent);color:#0b0b0f}
-a.cta span{color:#0b0b0f}
-footer{margin-top:36px;color:var(--muted);font-size:12px;text-align:center}
+.pitch{color:var(--muted);margin:12px 0 18px;font-size:17px}
+.pitch b{color:var(--text);font-weight:600}
+.tags{display:flex;gap:8px;flex-wrap:wrap;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--muted)}
+h2{font:600 12px var(--head);letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:32px 0 12px}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none}
+.brands li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font:600 17px var(--head)}
+.brands small{display:block;font:400 13px/1.4 var(--body);color:var(--muted);margin-top:4px}
+.links{display:grid;gap:10px}
+a.btn{display:flex;justify-content:space-between;align-items:center;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px;color:var(--text);text-decoration:none;font-weight:500;transition:border-color .2s,transform .2s}
+a.btn span{color:var(--accent);font-size:18px}
+a.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a.cta{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700;margin-top:28px}
+a.cta span{color:var(--bg)}
+footer{margin-top:40px;color:var(--muted);font-size:12px;text-align:center}
+@media (prefers-reduced-motion:reduce){a.btn{transition:none}a.btn:hover{transform:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="avatar">K</div>
+<div class="avatar" aria-hidden="true">K</div>
 <h1>Kaiden<span>.</span></h1>
-<p class="role">UGC creator for AI &amp; language-learning apps. Short-form videos that make people download.</p>
-<div class="tags"><span class="tag">Face-cam UGC</span><span class="tag">Hooks &amp; scripts</span><span class="tag">EN · AR</span></div>
-<p class="label">Worked with</p>
-<div class="brands">
-<div class="brand">Stimuler<small>Daily UGC · 4 accounts</small></div>
-<div class="brand">Praktika<small>Arabic-speaker content</small></div>
-</div>
-<p class="label">Links</p>
-<a class="link cta" href="#">Work with me <span>→</span></a>
-<a class="link" href="#" target="_blank">TikTok <span>↗</span></a>
-<a class="link" href="#" target="_blank">Instagram <span>↗</span></a>
-<a class="link" href="#" target="_blank">Hire on Upwork <span>↗</span></a>
+<p class="pitch">UGC creator for <b>AI &amp; language-learning apps</b>. Short-form videos that make people download.</p>
+<ul class="tags"><li>Face-cam UGC</li><li>Hooks &amp; scripts</li><li>EN · AR</li></ul>
+
+<a class="btn cta" href="mailto:YOUR_EMAIL@example.com?subject=UGC%20collab">Work with me <span aria-hidden="true">→</span></a>
+
+<h2>Worked with</h2>
+<ul class="brands">
+<li>Stimuler<small>Daily UGC across 4 accounts</small></li>
+<li>Praktika<small>Content for Arabic speakers</small></li>
+</ul>
+
+<h2>Find me</h2>
+<nav class="links" aria-label="Social links">
+<a class="btn" href="https://www.tiktok.com/@YOUR_TIKTOK" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a>
+<a class="btn" href="https://www.instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+<a class="btn" href="https://www.upwork.com/freelancers/YOUR_UPWORK_ID" target="_blank" rel="noopener">Hire on Upwork <span aria-hidden="true">↗</span></a>
+</nav>
+
 <footer>© 2026 Kaiden · kaiden.space</footer>
 </main>
 </body>
