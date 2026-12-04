@@ -431,11 +431,14 @@ function lookAround(now, k) {   // k = elapsed time in 60fps frames
   const t = `translate(${x.toFixed(2)} ${y.toFixed(2)})`;
   pupils.forEach(p => p.setAttribute('transform', t));
 }
+function shut() {
+  eyes.forEach(e => e.classList.add('blink'));
+  setTimeout(() => eyes.forEach(e => e.classList.remove('blink')), 150);
+}
 function blink() {
   if (document.body.classList.contains('awake')) {
-    eyes.forEach(e => e.classList.add('blink'));
-    setTimeout(() => eyes.forEach(e => e.classList.remove('blink')), 150);
-    if (Math.random() < .25) setTimeout(blink, 380);  // sometimes a double blink
+    shut();
+    if (Math.random() < .25) setTimeout(shut, 380);  // sometimes a double blink; shut(), not blink(), so it never starts a second timer chain
   }
   setTimeout(blink, 2600 + Math.random() * 4800);
 }
