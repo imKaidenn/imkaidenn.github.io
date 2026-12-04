@@ -112,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .avatar{position:relative;width:96px;height:96px;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--surface-strong);font:600 42px var(--hud);color:var(--light);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .avatar-wrap{position:relative;margin-bottom:16px}
-.avatar-wrap .sigil{position:absolute;right:-12px;bottom:-12px}
+.avatar-wrap .badge{position:absolute;right:-42px;bottom:-19px;width:78px;height:78px;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .5))}
 .avatar-wrap::before,.avatar-wrap::after{content:"";position:absolute;z-index:2;pointer-events:none}
 .avatar-wrap::before{left:-5px;right:2px;top:-11px;height:13px;background:#eef2f7;border-radius:12px 14px 7px 7px / 12px 12px 6px 6px;box-shadow:inset 0 -3px 0 #cfd8e3,0 2px 6px rgb(0 0 0 / .3);transform:rotate(-2deg)}
 .avatar-wrap::after{left:0;right:0;top:0;height:8px;background:radial-gradient(circle 3.5px at 14px 2px,#e2e8f0 95%,transparent),radial-gradient(circle 3px at 82px 2px,#e2e8f0 95%,transparent)}
@@ -145,7 +145,7 @@ a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:
 .np-txt{min-width:0;flex:1;display:flex;flex-direction:column}
 .np-src{font:600 11px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
 .np-src i{width:6px;height:6px;border-radius:50%;background:var(--good)}
-.np.idle .np-src i{background:var(--control)}
+.np.idle{display:none}  /* music box only shows while Spotify is playing */
 .np-song{font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .np-bar{display:none;height:3px;margin-top:7px;background:var(--line-strong)}
 .np.timed .np-bar{display:block}
@@ -208,7 +208,7 @@ a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:
 
       <div class="avatar-wrap">
         <div class="avatar"><img src="avatar.jpg" alt="Kaiden's profile picture" width="96" height="96"></div>
-        <span class="sigil" style="--s:32px"><svg><use href="#sigil"/></svg></span>
+        <img class="badge" src="badge.gif" alt="" width="64" height="64">
       </div>
 
       <h1>Kaiden</h1>
