@@ -37,7 +37,7 @@ body{min-height:100dvh;background:var(--ground);color:var(--ink);font:15px/1.55 
 html{cursor:url(cat.svg) 16 18,auto}
 a,button,[role=button]{cursor:url(cat-hover.svg) 16 18,pointer}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0}
 
 /* ---------- background: the black cat, drawn in code ---------- */
 /* Ambient motion here is NOT gated on prefers-reduced-motion: Kaiden's PC always reports it and he wants it. */
@@ -187,6 +187,39 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 .cta:active{transform:scale(.98)}
 .cta:focus-visible{outline-offset:4px;border-radius:999px}
 
+/* ---------- "Play with Suki": the whole page becomes the play area; the pointer holds a ball of yarn. PC only. ---------- */
+.suki-btn{display:none;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--wash);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .07);color:var(--ink-2);font:500 13px/1.2 var(--sans);transition:background-color .4s,color .4s,transform .5s var(--out)}
+@media (hover:hover) and (pointer:fine){.suki-btn{display:inline-flex}}   /* phones and tablets never see it */
+.suki-btn svg{width:15px;height:15px;fill:currentColor;transition:transform .5s var(--out)}
+.suki-btn:hover{background:var(--wash-2);color:var(--ink);transform:translateY(-1px)}
+.suki-btn:hover svg{transform:rotate(-12deg) scale(1.08)}
+.suki-btn:active{transform:scale(.97)}
+.suki-btn:focus-visible{border-radius:999px}
+.stage{transition:opacity .5s var(--out),filter .5s var(--out)}
+.suki-on .stage{opacity:.25;filter:blur(3px);pointer-events:none}
+.cat,.orns,#lights,#snow{transition:opacity .5s}
+.suki-on .cat,.suki-on .orns,.suki-on #lights,.suki-on #snow{opacity:.3}   /* the big glowing eyes and the snow would fight the yarn and the arc */
+.suki{position:fixed;inset:0;z-index:10;cursor:none;opacity:0;transition:opacity .4s var(--out)}   /* the yarn is the cursor */
+.suki.on{opacity:1}
+.suki:not(.on){pointer-events:none}   /* fading out: clicks reach the card again */
+.suki:has(.suki-res:not([hidden])),.suki-hud>*{cursor:url(cat.svg) 16 18,auto}   /* result panel up or over the HUD: the yarn no longer marks the pointer */
+#suki-cv{position:absolute;inset:0;display:block;width:100%;height:100%}
+.suki-hud{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;font:400 12px/1.4 var(--mono);color:var(--ink-2)}
+.suki-hud>*{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:16px;background:rgb(0 0 0 / .5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgb(255 255 255 / .06)}
+.suki-l{flex-direction:column;align-items:flex-start;gap:2px}
+.suki-hint{font-size:11px;color:var(--faint)}
+.suki-r{padding-right:6px}
+.suki button{pointer-events:auto;padding:5px 12px;border-radius:999px;background:var(--wash-2);color:var(--ink);font:500 12px/1.2 var(--sans);transition:background-color .4s}
+.suki button:hover{background:rgb(255 255 255 / .12)}
+.suki button:focus-visible{border-radius:999px}
+.suki-res{position:absolute;left:50%;top:42%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 28px 20px;border-radius:22px;transform:translate(-50%,-50%);background:linear-gradient(180deg,rgb(20 20 23 / .82),rgb(8 8 10 / .88));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgb(255 255 255 / .07),0 40px 90px -30px #000;text-align:center;animation:fade .5s var(--out)}
+.suki-res[hidden]{display:none}
+.suki-msg{font:400 28px/1.15 var(--serif);color:var(--ink)}
+.suki-sub{font:400 12px var(--mono);color:var(--muted)}
+.suki-res div{display:flex;gap:10px;margin-top:12px}
+.suki .suki-again{background:var(--ink);color:#0a0a0b}
+.suki .suki-again:hover{background:#fff}
+
 .views{margin-top:18px;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);color:var(--faint)}
 .views[hidden]{display:none}
 .views svg{width:14px;height:14px;fill:currentColor}
@@ -303,11 +336,27 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 
       <a class="cta" href="https://discord.com/users/422796511902957570" target="_blank" rel="noopener">Say hi on Discord<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
+      <button class="suki-btn" id="suki-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.2" cy="10.2" r="2.3"/><circle cx="9.4" cy="5.6" r="2.4"/><circle cx="14.6" cy="5.6" r="2.4"/><circle cx="18.8" cy="10.2" r="2.3"/><path d="M12 11.4c-3 0-6.6 4.1-6.6 6.7 0 2 1.6 2.9 3.4 2.9 1.3 0 2-.6 3.2-.6s1.9.6 3.2.6c1.8 0 3.4-.9 3.4-2.9 0-2.6-3.6-6.7-6.6-6.7Z"/></svg>Play with Suki</button>
+
       <p class="views" id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/></svg><span id="views-n"></span></p>
       <p class="xmas" id="xmas" hidden></p>
     </div>
   </section>
 </main>
+
+<!-- "Play with Suki": full-viewport game layer, shown only in game mode -->
+<div class="suki" id="suki" role="dialog" aria-label="Play with Suki, a mini game" hidden>
+  <canvas id="suki-cv" role="img" aria-label="Suki the black cat and a ball of yarn that follows your pointer; arrow keys also move the yarn"></canvas>
+  <div class="suki-hud">
+    <p class="suki-l"><span id="suki-score" aria-live="polite">dodged 0</span><span class="suki-hint">move the yarn — don't let Suki get it</span></p>
+    <p class="suki-r"><span id="suki-best">best 0</span><button type="button" id="suki-quit">quit (esc)</button></p>
+  </div>
+  <div class="suki-res" id="suki-res" hidden>
+    <p class="suki-msg" id="suki-msg" role="status"></p>
+    <p class="suki-sub" id="suki-sub"></p>
+    <div><button type="button" class="suki-again" id="suki-again">play again</button><button type="button" id="suki-quit2">quit</button></div>
+  </div>
+</div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -563,6 +612,331 @@ function enter() {
 $('#boot').addEventListener('click', enter, { once: true });
 $('#boot').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
 $('#boot').focus();
+</script>
+<script>
+/* "Play with Suki": the pointer holds a ball of yarn; Suki crouches, aims (dashed arc), locks, then leaps along that arc.
+   The whole viewport is the play area. PC only (fine, hover-capable pointer). Own scope so nothing collides with the globals above.
+   Not gated on reduce-motion (see the note at the top of the CSS). */
+(() => {
+  const PC = matchMedia('(hover: hover) and (pointer: fine)');
+  const btn = document.getElementById('suki-btn'), stage = document.querySelector('.stage');
+  const root = document.getElementById('suki'), cvs = document.getElementById('suki-cv'), ctx = cvs.getContext('2d');
+  const scoreEl = document.getElementById('suki-score'), bestEl = document.getElementById('suki-best'), quitBtn = document.getElementById('suki-quit');
+  const res = document.getElementById('suki-res'), msgEl = document.getElementById('suki-msg'), subEl = document.getElementById('suki-sub'), againBtn = document.getElementById('suki-again');
+  const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  // timing, in seconds. Cat geometry is in "cat units", drawn at SC px per unit; lengths below are in px and set in resize()
+  const AIM_MAX = 1.4, AIM_MIN = .6, AIM_STEP = .07, LOCK = .26;   // aim time shrinks by AIM_STEP per dodge down to AIM_MIN at ~12
+  const FLIGHT_CAP = .9, GRAV = 2600, OUT = 1.8;
+  const STRANDS = [[-9, 5, 12], [8, -7, 13], [2, 13, 9], [-7, -12, 10]];
+  // points of the leaping pose (cat units, paws at 0,0) that must stay inside the viewport: tail tip/mid, hind foot, belly, back, ear, nose
+  const BODY = [[-73, -4], [-60, -9], [-58, 7], [-25, 7.5], [-47, 0], [-13, -24], [5, -5]];
+
+  let W = 0, H = 0, R = 1, SC = 1.8, YS = 1, YARN_R = 11, SEG = 5.5, CATCH = 40, M = 54, SITM = 76, MIN_JUMP = 126, FLOOR = 0;
+  let on = false, running = false, raf = 0, last = 0, clockT = 0, score = 0, pops = [], pass = 0, hd = null, hideT = 0;
+  let best = 0;
+  try { best = +(localStorage.getItem('playWithSukiBest') ?? localStorage.getItem('callTheCatBest')) || 0; } catch { /* storage blocked: best lives for this visit only */ }
+  const yarn = { x: 0, y: 0, ox: 0, oy: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, held: false };
+  const rope = Array.from({ length: 8 }, () => ({ x: 0, y: 0, px: 0, py: 0 }));
+  const cat = { x: 0, y: 0, vy: 0, f: 1, state: 'walk', t: 0, home: 0, aimT: AIM_MAX, locked: false, p0: null, c: null, tgt: null, tf: .5,
+                lock: LOCK, steer: 0, speed: 1, lead: 0, s: 0, paw: { x: 0, y: 0 }, ang: 0, st: 1 };
+  const showBest = () => { bestEl.textContent = `best ${best}`; };
+
+  function resize() {
+    R = Math.min(devicePixelRatio || 1, 2);
+    W = cvs.clientWidth; H = cvs.clientHeight;
+    cvs.width = Math.round(W * R); cvs.height = Math.round(H * R);
+    const m = Math.min(W, H);
+    SC = clamp(m / 420, 1.6, 2); YS = clamp(m / 560, 1, 1.5);   // cat ~1.6-2x the old in-card size; yarn 1-1.5x
+    YARN_R = 11 * YS; SEG = 5.5 * YS; CATCH = 16 * SC + YARN_R; M = 30 * SC; SITM = 42 * SC; MIN_JUMP = 70 * SC; FLOOR = H - 14;
+    setYarn(yarn.tx, yarn.ty);
+    if (cat.state !== 'walk') cat.x = clamp(cat.x, SITM, W - SITM);
+    else cat.home = clamp(cat.home, SITM, W - SITM);
+    cat.y = cat.state === 'fall' || cat.state === 'caught' ? Math.min(cat.y, FLOOR) : FLOOR;
+  }
+
+  /* the yarn and the leap target share one clamp, so a corner is never out of Suki's reach */
+  function setYarn(x, y) { yarn.tx = clamp(x, M, W - M); yarn.ty = clamp(y, M, FLOOR - YARN_R); }
+  root.addEventListener('pointermove', e => setYarn(e.clientX, e.clientY));
+  root.addEventListener('pointerdown', e => setYarn(e.clientX, e.clientY));
+  const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  document.addEventListener('keydown', e => {
+    if (!on) return;
+    if (e.key === 'Escape') { e.preventDefault(); return exit(); }
+    const d = KEYS[e.key];
+    if (d) { e.preventDefault(); setYarn(yarn.tx + d[0] * 30, yarn.ty + d[1] * 30); }
+  });
+
+  /* game mode: one rAF loop, only while game mode is on AND the tab is visible */
+  function run() {
+    const go = on && !document.hidden;
+    if (go && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  document.addEventListener('visibilitychange', run);
+  addEventListener('resize', () => { if (on) resize(); });
+
+  function enter(e) {
+    if (on || !PC.matches || !document.body.classList.contains('awake')) return;   // not under the boot screen   // the CSS hides the button on touch devices; this also guards a stray click or a device that changed
+    on = true; clearTimeout(hideT);
+    root.hidden = false; document.body.classList.add('suki-on'); stage.inert = true;
+    resize();
+    const mouse = e && e.detail;   // keyboard activation has no pointer position
+    setYarn(mouse ? e.clientX : W * .62, mouse ? e.clientY : H * .4);
+    yarn.x = yarn.ox = yarn.tx; yarn.y = yarn.oy = yarn.ty; yarn.vx = yarn.vy = 0;
+    rope.forEach((p, i) => { p.x = p.px = yarn.x; p.y = p.py = yarn.y + YARN_R + i * SEG; });
+    cat.f = mouse && e.clientX < W / 2 ? -1 : 1;   // walk in from the side away from the yarn
+    cat.x = cat.f > 0 ? -50 * SC : W + 50 * SC; cat.y = FLOOR; cat.home = cat.f > 0 ? clamp(W * .12, SITM, W / 2) : clamp(W * .88, W / 2, W - SITM);
+    cat.state = 'walk'; cat.t = 0;
+    newRound();
+    void root.offsetWidth; root.classList.add('on');   // fade in from opacity 0
+    quitBtn.focus({ preventScroll: true });
+    run();
+  }
+  function exit() {
+    if (!on) return;
+    on = false; running = false; run();
+    root.classList.remove('on'); document.body.classList.remove('suki-on'); stage.inert = false;
+    hideT = setTimeout(() => { root.hidden = true; res.hidden = true; }, 400);
+    btn.focus({ preventScroll: true });
+  }
+  function newRound() {
+    score = 0; pops = []; yarn.held = false; running = true; res.hidden = true;
+    scoreEl.textContent = 'dodged 0'; showBest();
+    if (cat.state !== 'walk') { cat.state = cat.y < FLOOR ? 'fall' : 'idle'; cat.t = 0; }   // still dropping after a catch: land first
+  }
+  btn.addEventListener('click', enter);
+  quitBtn.addEventListener('click', exit);
+  document.getElementById('suki-quit2').addEventListener('click', exit);
+  againBtn.addEventListener('click', () => { newRound(); quitBtn.focus({ preventScroll: true }); });   // the panel hides, so focus moves to quit
+
+  /* ---- the round ---- */
+  function startAim() {
+    const over = Math.max(0, score - 12), late = Math.min(1, over / 10);
+    cat.state = 'aim'; cat.t = 0; cat.locked = false;
+    // past 12 it keeps getting harder: shorter aim and warning, faster flight, mid-air steering, and sometimes it aims ahead of the yarn
+    cat.aimT = Math.max(.34, Math.max(AIM_MIN, AIM_MAX - score * AIM_STEP) - .012 * over);
+    cat.lock = Math.max(.14, LOCK - .005 * score);   // from the first dodge: less time to react after the lock
+    cat.speed = Math.max(.72, 1 - .008 * score);
+    cat.steer = 1.6 * late;
+    cat.lead = over && Math.random() < Math.min(.55, .15 + .03 * over) ? .12 + Math.random() * .18 : 0;
+    plan();
+  }
+  function plan() {   // aim at the yarn (or ahead of it): same clamp as the yarn, never a hop in place, then one parabola from paws to target
+    const cx = cat.x, cy = FLOOR - 8 * SC;
+    let tx = clamp(yarn.x + clamp(yarn.vx * cat.lead, -220, 220), M, W - M), ty = clamp(yarn.y + clamp(yarn.vy * cat.lead, -160, 160), M, FLOOR - YARN_R);
+    if (Math.hypot(tx - cx, ty - cy) < MIN_JUMP) {
+      const s = Math.sign(tx - cx) || cat.f;
+      tx = cx + s * MIN_JUMP;
+      if (tx < M || tx > W - M) tx = cx - s * MIN_JUMP;
+      tx = clamp(tx, M, W - M);
+    }
+    cat.f = Math.sign(tx - cx) || cat.f;
+    const p0 = { x: cx + cat.f * 14 * SC, y: cy };
+    const peak = Math.max(M * .8, Math.min(p0.y, ty) - (24 * SC + Math.abs(tx - p0.x) * .18));   // apex stays low enough for the ears
+    cat.p0 = p0; cat.tgt = { x: tx, y: ty };
+    // quadratic Bezier with linear x = a true parabola; this control point puts its highest point exactly at `peak`
+    cat.c = { x: (p0.x + tx) / 2, y: peak - Math.sqrt((p0.y - peak) * (ty - peak)) };
+    cat.tf = clamp(.3 + Math.hypot(tx - p0.x, ty - p0.y) / 1500, .4, FLIGHT_CAP) * cat.speed;   // flight time grows with distance
+  }
+  const bez = s => { const u = 1 - s, a = cat.p0, c = cat.c, b = cat.tgt;
+    return { x: u * u * a.x + 2 * u * s * c.x + s * s * b.x, y: u * u * a.y + 2 * u * s * c.y + s * s * b.y }; };
+  function fits(a, st) {   // is the whole leaping body inside the viewport and above the floor at this angle and stretch?
+    const co = Math.cos(a), si = Math.sin(a), p = cat.paw;
+    return BODY.every(([lx, ly]) => {
+      const x = p.x + cat.f * SC * (st * lx * co - ly * si), y = p.y + SC * (st * lx * si + ly * co);
+      return x >= 2 && x <= W - 2 && y >= 2 && y <= FLOOR + 2;
+    });
+  }
+  function leap(dt) {
+    const s1 = Math.min(1, cat.t / cat.tf);
+    if (cat.steer && s1 < .5) {   // late game: bend the landing toward the yarn in the first half (s^2 is small there, so the paws do not jump)
+      const k = 1 - Math.exp(-dt * cat.steer), t = cat.tgt;
+      cat.tgt = { x: clamp(t.x + (yarn.x - t.x) * k, M, W - M), y: clamp(t.y + (yarn.y - t.y) * k, M, FLOOR - YARN_R) };
+    }
+    // sub-steps sized to how far the cat AND the yarn moved this frame, both interpolated over the same frame: no tunnelling
+    const a0 = bez(cat.s), a1 = bez(s1);
+    const n = Math.min(40, Math.max(4, Math.ceil((Math.hypot(a1.x - a0.x, a1.y - a0.y) + Math.hypot(yarn.x - yarn.ox, yarn.y - yarn.oy)) / (CATCH * .4))));
+    for (let k = 1; k <= n; k++) {
+      const f = k / n, p = bez(cat.s + (s1 - cat.s) * f);
+      if (Math.hypot(p.x - (yarn.ox + (yarn.x - yarn.ox) * f), p.y - (yarn.oy + (yarn.y - yarn.oy) * f)) < CATCH) return caught(p);
+    }
+    cat.s = s1; cat.paw = a1;
+    const u = 1 - s1, dx = 2 * u * (cat.c.x - cat.p0.x) + 2 * s1 * (cat.tgt.x - cat.c.x), dy = 2 * u * (cat.c.y - cat.p0.y) + 2 * s1 * (cat.tgt.y - cat.c.y);
+    // body angle blends in from 0 at take-off and back to 0 at landing, clamped to +-0.7; squeezed near a wall, then eased off until the body fits
+    let a = clamp(Math.atan2(dy, Math.abs(dx)), -.7, .7) * Math.min(1, s1 / .3, (1 - s1) / .3);
+    const st = clamp(((cat.f > 0 ? a1.x : W - a1.x) - 8) / (73 * SC), .45, 1);
+    for (let i = 0; i < 12 && !fits(a, st); i++) a *= .7;
+    if (!fits(a, st)) a = 0;
+    cat.ang = a; cat.st = st;
+    if (s1 >= 1) {
+      score++; scoreEl.textContent = `dodged ${score}`;
+      pops.push({ x: a1.x, y: a1.y - 24 * SC / 1.8, t: 0 });
+      land('fall');
+    }
+  }
+  function land(state) {
+    cat.x = clamp(cat.paw.x - cat.f * 20 * SC, SITM, W - SITM); cat.y = clamp(cat.paw.y + 10 * SC, 56 * SC, FLOOR);   // 56 units keeps the ears on screen
+    const s = cat.s, u = 1 - s;   // keep the arc's downward speed (Bezier dy/ds over flight time), never upward
+    cat.vy = Math.max(0, (2 * u * (cat.c.y - cat.p0.y) + 2 * s * (cat.tgt.y - cat.c.y)) / cat.tf); cat.state = state; cat.t = 0;
+  }
+  function caught(p) {
+    cat.paw = p; yarn.held = true; running = false; land('caught');
+    const isBest = score > best;
+    if (isBest) { best = score; try { localStorage.setItem('playWithSukiBest', best); } catch { /* not saved */ } showBest(); }
+    msgEl.textContent = `Suki caught it! you dodged ${score}`;
+    subEl.textContent = isBest ? 'new best!' : `best ${best}`;
+    res.hidden = false; againBtn.focus({ preventScroll: true });
+  }
+
+  function update(dt) {
+    clockT += dt; cat.t += dt;
+    yarn.ox = yarn.x; yarn.oy = yarn.y;
+    if (!yarn.held) {
+      const k = 1 - Math.exp(-dt * 18);
+      yarn.x += (yarn.tx - yarn.x) * k; yarn.y += (yarn.ty - yarn.y) * k;
+      yarn.spin += (yarn.x - yarn.ox) / YARN_R;
+    }
+    if (dt) { const k = Math.min(1, dt * 10); yarn.vx += ((yarn.x - yarn.ox) / dt - yarn.vx) * k; yarn.vy += ((yarn.y - yarn.oy) / dt - yarn.vy) * k; }   // smoothed, for aiming ahead
+    const st = cat.state;
+    if (st === 'walk') {
+      cat.x += cat.f * 170 * SC * dt;
+      if ((cat.x - cat.home) * cat.f >= 0) { cat.x = cat.home; cat.state = 'idle'; cat.t = 0; }
+    } else if (st === 'idle' || st === 'shake') { const dx = yarn.x - cat.x; if (Math.abs(dx) > 14 * SC) cat.f = Math.sign(dx); }
+    if (st === 'idle' && running && cat.t > .6) startAim();
+    else if (st === 'aim') {
+      if (!cat.locked) plan();
+      if (cat.t >= cat.aimT - cat.lock) cat.locked = true;
+      if (cat.t >= cat.aimT) { cat.state = 'leap'; cat.t = 0; cat.s = 0; cat.paw = cat.p0; cat.ang = 0; cat.st = 1; }
+    } else if (st === 'leap') leap(dt);
+    else if (st === 'fall' || st === 'caught') {
+      if (cat.y < FLOOR) { cat.vy += GRAV * dt; cat.y = Math.min(FLOOR, cat.y + cat.vy * dt); }
+      else if (st === 'fall') { cat.state = 'shake'; cat.t = 0; }
+    } else if (st === 'shake' && cat.t > .5) startAim();
+
+    if (yarn.held) { yarn.x = cat.x + cat.f * 18 * SC; yarn.y = cat.y - 12 * SC; }
+    // the loose string: a short verlet rope hanging from the ball
+    rope[0].x = rope[0].px = yarn.x; rope[0].y = rope[0].py = yarn.y + YARN_R - 2;
+    for (let i = 1; i < rope.length; i++) {
+      const p = rope[i], vx = (p.x - p.px) * .96, vy = (p.y - p.py) * .96;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 900 * dt * dt;
+    }
+    for (let k = 0; k < 4; k++) for (let i = 1; i < rope.length; i++) {
+      const a = rope[i - 1], b = rope[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, e = (d - SEG) / d;
+      if (i === 1) { b.x -= dx * e; b.y -= dy * e; }
+      else { a.x += dx * e / 2; a.y += dy * e / 2; b.x -= dx * e / 2; b.y -= dy * e / 2; }
+    }
+    for (const p of rope) if (p.y > FLOOR) p.y = FLOOR;
+    pops = pops.filter(p => (p.t += dt) < .9);
+  }
+
+  /* ---- drawing, in cat units: every part is drawn twice, white strokes first then black fills, so the outline wraps the whole silhouette ---- */
+  function ell(x, y, rx, ry, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, TAU); pass ? ctx.fill() : ctx.stroke(); }
+  function poly(...p) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.closePath(); pass ? ctx.fill() : ctx.stroke(); }
+  function limb(w, x0, y0, cx, cy, x1, y1) {
+    ctx.lineWidth = pass ? w : w + OUT;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+    ctx.lineWidth = OUT;
+  }
+  function headAt(x, y, rot) {
+    hd = { x, y, rot };
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    poly(-8, -3, -6, -16, -1, -8); poly(1, -8, 6, -16, 9, -3);   // two pointy ears
+    ell(0, 0, 10, 9); ell(8, 3, 4.2, 3.2);
+    ctx.restore();
+  }
+  function pose() {
+    const st = cat.state, sway = Math.sin(clockT * 2.2) * 4;
+    if (st === 'leap') {   // stretched out, front paws at the origin
+      limb(3, -44, -2, -60, -9, -73, -4);
+      limb(4, -38, 1, -48, 4, -58, 7);
+      ell(-25, 0, 22, 7.5);
+      limb(3.8, -14, -2, -7, -3, 0, -1); limb(3.8, -14, 2, -7, 3, 0, 3);
+      headAt(-7, -8, -.1);
+    } else if (st === 'aim') {   // crouched low, rear up and wiggling
+      const k = cat.locked ? 2.4 : 1.4, wig = Math.sin(clockT * 26) * k;
+      limb(3.2, -20, -14 + wig, -34, -12 + wig, -40, -4);
+      ell(-10, -13 + wig * .5, 12, 9.5);
+      ell(2, -9, 20, 8, .1);
+      limb(4, 14, -5, 18, -2, 23, -1);
+      headAt(22, -13, -.05);
+    } else if (st === 'walk') {   // trotting in: tail up, legs swinging in pairs
+      const s = Math.sin(clockT * 14) * 5;
+      limb(3.2, -22, -16, -36, -24, -38, -36 + sway * .5);
+      limb(4, -15, -10, -15 + s * .4, -5, -15 + s, -1); limb(4, 12, -10, 12 - s * .4, -5, 12 - s, -1);
+      ell(-2, -15, 22, 8.5);
+      limb(4, -9, -10, -9 - s * .4, -5, -9 - s, -1); limb(4, 17, -10, 17 + s * .4, -5, 17 + s, -1);
+      headAt(22, -24, Math.sin(clockT * 14) * .04);
+    } else {   // sitting (idle, shaking it off, falling, or holding the yarn)
+      const shake = st === 'shake' ? Math.sin(cat.t * 42) * .3 * (1 - cat.t / .5) : 0;
+      limb(3.2, -16, -6, -36, -4 + sway * .3, -30, -26 + sway);
+      ell(-5, -10, 14, 10);
+      ell(6, -20, 9, 14, -.25);
+      limb(4, 8, -14, 9, -6, 10, -1); limb(4, 13, -14, 14, -6, 15, -1);
+      headAt(11, -37, shake);
+    }
+  }
+  function drawCat() {
+    ctx.save();
+    if (cat.state === 'leap') { ctx.translate(cat.paw.x, cat.paw.y); ctx.scale(cat.f, 1); ctx.rotate(cat.ang); ctx.scale(SC * cat.st, SC); }
+    else { ctx.translate(cat.x, cat.y); ctx.scale(cat.f * SC, SC); }
+    ctx.lineJoin = ctx.lineCap = 'round';
+    for (pass = 0; pass < 2; pass++) { ctx.strokeStyle = ctx.fillStyle = pass ? '#050506' : 'rgba(255,255,255,.85)'; ctx.lineWidth = OUT; pose(); }
+    // eyes: white with slit pupils that look at the yarn; happy ^ ^ once it is caught
+    let lx = 1, ly = 0;
+    if (cat.state !== 'leap') { lx = (yarn.x - (cat.x + cat.f * hd.x * SC)) * cat.f; ly = yarn.y - (cat.y + hd.y * SC); const n = Math.hypot(lx, ly) || 1; lx /= n; ly /= n; }
+    ctx.translate(hd.x, hd.y); ctx.rotate(hd.rot);
+    for (const [ex, ey, sz] of [[2.5, -1, .85], [7.5, -1.5, 1]]) {
+      if (cat.state === 'caught') {
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(ex - 2.2, ey + 1); ctx.lineTo(ex, ey - 1.6); ctx.lineTo(ex + 2.2, ey + 1); ctx.stroke();
+        continue;
+      }
+      ctx.fillStyle = '#f4f4f5'; ctx.beginPath(); ctx.ellipse(ex, ey, 2.5 * sz, 3 * sz, 0, 0, TAU); ctx.fill();
+      const wide = cat.state === 'aim' && cat.locked;   // pupils go wide on lock: the warning shows on the cat too, not only at the yarn
+      ctx.fillStyle = '#050506'; ctx.beginPath(); ctx.ellipse(ex + lx * 1.1, ey + ly * .9, (wide ? 2 : .9) * sz, 2.4 * sz, 0, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawYarn() {
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.2 * YS; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(rope[0].x, rope[0].y);
+    for (let i = 1; i < rope.length - 1; i++) { const a = rope[i], b = rope[i + 1]; ctx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    ctx.lineTo(rope[rope.length - 1].x, rope[rope.length - 1].y); ctx.stroke();
+    ctx.save(); ctx.translate(yarn.x, yarn.y); ctx.rotate(yarn.spin); ctx.scale(YS, YS);
+    ctx.fillStyle = '#0b0b0d'; ctx.beginPath(); ctx.arc(0, 0, 11, 0, TAU); ctx.fill();
+    ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = .9;
+    for (const [x, y, r] of STRANDS) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, 11, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+  function draw() {
+    ctx.setTransform(R, 0, 0, R, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(14, FLOOR + .5); ctx.lineTo(W - 14, FLOOR + .5); ctx.stroke();
+    if (cat.state === 'aim') {   // the planned jump: dashed while aiming, solid and ringed once locked (the "move now" warning)
+      const { p0, c, tgt } = cat;
+      ctx.save();
+      ctx.strokeStyle = cat.locked ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.42)'; ctx.lineWidth = cat.locked ? 2.2 : 1.6;
+      ctx.setLineDash(cat.locked ? [] : [8, 9]); ctx.lineDashOffset = -clockT * 45;
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(c.x, c.y, tgt.x, tgt.y); ctx.stroke();
+      if (cat.locked) { ctx.beginPath(); ctx.arc(tgt.x, tgt.y, CATCH * .45 + Math.sin(clockT * 30) * 2, 0, TAU); ctx.stroke(); }
+      ctx.restore();
+    }
+    drawCat();
+    drawYarn();
+    ctx.font = '500 15px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
+    for (const p of pops) { ctx.fillStyle = `rgba(255,255,255,${(1 - p.t / .9).toFixed(3)})`; ctx.fillText('+1', p.x, p.y - p.t * 36); }
+  }
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    const dt = last ? Math.min((now - last) / 1000, .05) : 0;   // clamp so a slow frame cannot spike the physics
+    last = now;
+    if (Math.min(devicePixelRatio || 1, 2) !== R) resize();   // moved to a screen with another pixel ratio
+    update(dt); draw();
+  }
+})();
 </script>
 </body>
 </html>
