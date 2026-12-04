@@ -164,6 +164,9 @@ a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:
 .act-name{font-weight:600;font-size:14px;color:var(--ink);margin-top:3px}
 .act-line{font:12px var(--mono);color:var(--muted)}
 .act-time{font:12px var(--mono);color:var(--pine)}
+.views{margin-top:16px;display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--faint)}
+.views[hidden]{display:none}
+.views svg{width:15px;height:15px;fill:currentColor}
 .icons{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
 .icons a,.icons button{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--control);color:var(--ink-2);transition:border-color .4s var(--out),background-color .4s,color .4s,transform .4s var(--out),box-shadow .4s var(--out)}
 .icons a:hover,.icons button:hover{border-color:var(--gold);background:var(--hover);color:var(--light);transform:translateY(-4px);box-shadow:0 10px 22px rgb(0 0 0 / .4),0 0 18px rgb(243 201 122 / .25)}
@@ -239,6 +242,8 @@ a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:
       </nav>
 
       <a class="btn-sys" href="https://discord.com/users/422796511902957570" target="_blank" rel="noopener">▶ Say hi on Discord</a>
+
+      <p class="views" id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/></svg><span id="views-n"></span></p>
 
     </div></div></div>
   </section>
@@ -414,6 +419,21 @@ card.addEventListener('pointermove', e => {
   if (!still && e.pointerType === 'mouse') { card.style.setProperty('--ry', (x - .5) * 8 + 'deg'); card.style.setProperty('--rx', (.5 - y) * 8 + 'deg'); }
 });
 card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+
+/* visitor count (abacus.jasoncameron.dev, free, no account). One view per browser session;
+   anything not on kaiden.space uses a separate test counter so local testing does not add views. */
+(async () => {
+  const key = location.hostname === 'kaiden.space' ? 'visits' : 'visits-dev';
+  const counted = sessionStorage.getItem('counted');
+  try {
+    const r = await fetch(`https://abacus.jasoncameron.dev/${counted ? 'get' : 'hit'}/kaiden.space/${key}`);
+    const { value } = await r.json();
+    if (typeof value !== 'number') return;
+    sessionStorage.setItem('counted', '1');
+    $('#views-n').textContent = `${value.toLocaleString('en-US')} ${value === 1 ? 'view' : 'views'}`;
+    $('#views').hidden = false;
+  } catch { /* counter down: leave it hidden */ }
+})();
 
 function enter() {
   $('#boot').classList.add('gone');
