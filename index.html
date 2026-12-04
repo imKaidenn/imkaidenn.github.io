@@ -67,6 +67,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 46%,transparent 35%,rgb(0 0 0 / .6) 75%,#000 100%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 
+/* ---------- christmas: red/green/gold are used ONLY here; white stays the accent ---------- */
+#lights{position:fixed;top:0;left:0;width:100%;height:64px;z-index:2;pointer-events:none;overflow:visible}
+#lights .wire{fill:none;stroke:#3a3a40;stroke-width:1.2}
+#lights .b{animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.28}}
+.orns{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.orn{position:absolute;top:-2px;left:var(--x);width:1px;height:var(--len);background:linear-gradient(rgb(255 255 255 / .05),rgb(255 255 255 / .3));transform-origin:50% 0;animation:swing var(--sw,6s) var(--ease) var(--dl,0s) infinite alternate}
+@keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.orn b{position:absolute;top:100%;left:50%;width:var(--s);height:var(--s);margin:calc(var(--s) * .16) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle at 34% 30%,rgb(255 255 255 / .95),rgb(255 255 255 / .28) 16%,transparent 42%),radial-gradient(circle at 58% 64%,var(--c1,#ececf0),var(--c2,#5a5a62) 72%,var(--c3,#1b1b1f));box-shadow:0 0 24px -4px var(--gl,rgb(255 255 255 / .35)),inset -3px -5px 10px rgb(0 0 0 / .45)}
+.orn b::before{content:"";position:absolute;left:50%;top:calc(var(--s) * -.16);width:calc(var(--s) * .3);height:calc(var(--s) * .2);transform:translateX(-50%);border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#55555c,#d6d6dc 45%,#6a6a72)}
+.orn.red{--c1:#e2545c;--c2:#a3262f;--c3:#3a0c10;--gl:rgb(210 60 69 / .45)}
+.orn.green{--c1:#5fbf8d;--c2:#2f7a52;--c3:#0e2a1c;--gl:rgb(63 155 107 / .4)}
+.orn.o1{--x:6%;--len:150px;--s:40px;--sw:6.5s;--dl:-2s}
+.orn.o2{--x:15%;--len:84px;--s:30px;--sw:5.2s;--dl:-4s}
+.orn.o3{--x:22%;--len:210px;--s:24px;--sw:7.4s;--dl:-1s}
+.orn.o4{--x:83%;--len:112px;--s:34px;--sw:5.8s;--dl:-3s}
+.orn.o5{--x:96%;--len:188px;--s:30px;--sw:6.9s;--dl:-5s}
+@media (max-width:999px){.orn.o3{display:none}}
+@media (max-width:599px){.orn.o2,.orn.o4{display:none}.orn.o1{--x:4%;--len:64px;--s:20px}.orn.o5{--x:95%;--len:60px;--s:18px}}  /* phones: two small ones at the edges, behind the card */
+.snowcap{position:absolute;left:0;top:-12px;width:100%;height:36px;pointer-events:none;overflow:visible;filter:drop-shadow(0 3px 4px rgb(0 0 0 / .5))}
+.ahat{position:absolute;left:-16px;top:-31px;width:74px;height:62px;z-index:2;transform:rotate(-16deg);pointer-events:none;filter:drop-shadow(0 4px 5px rgb(0 0 0 / .55))}
+.xmas{margin-top:8px;font:400 11.5px var(--mono);color:var(--faint)}
+.views[hidden]+.xmas{margin-top:18px}
+
 /* ---------- enter screen ---------- */
 #boot{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgb(3 3 4 / .7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:opacity .9s var(--out),visibility .9s}
 .js #boot{display:grid}
@@ -203,6 +227,22 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 <div class="grain" aria-hidden="true"></div>
 <div class="vig" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
+<svg id="lights" aria-hidden="true">
+  <defs>
+    <radialGradient id="halo0"><stop offset="0" stop-color="#fff1d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff1d0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo1"><stop offset="0" stop-color="#d23c45" stop-opacity=".6"/><stop offset="1" stop-color="#d23c45" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo2"><stop offset="0" stop-color="#f2c46b" stop-opacity=".55"/><stop offset="1" stop-color="#f2c46b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo3"><stop offset="0" stop-color="#3f9b6b" stop-opacity=".6"/><stop offset="1" stop-color="#3f9b6b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path class="wire"/><g class="bulbs"></g>
+</svg>
+<div class="orns" aria-hidden="true">
+  <span class="orn o1"><b></b></span>
+  <span class="orn o2 red"><b></b></span>
+  <span class="orn o3"><b></b></span>
+  <span class="orn o4 green"><b></b></span>
+  <span class="orn o5"><b></b></span>
+</div>
 
 <div id="boot" role="button" tabindex="0" aria-label="Enter site">
   <div class="boot-in">
@@ -214,20 +254,31 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 
 <main class="stage">
   <section class="card" id="card" aria-label="Kaiden">
+    <svg class="snowcap" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="snowfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset="1" stop-color="#d9d9df"/></linearGradient></defs>
+      <path fill="url(#snowfill)" d="M14 16C14 9 24 6 34 7C46 2 62 3 74 6C90 0 112 1 128 5C146 2 164 4 178 7C196 1 222 0 240 4C258 1 280 3 294 7C310 2 334 2 348 6C362 4 380 7 386 12C390 15 388 18 384 18L300 18C296 18 295 20 295 24C295 29 289 29 289 24C289 20 287 18 283 18L112 18C108 18 107 20 107 27C107 33 100 33 100 27C100 21 99 18 95 18L20 18C16 18 14 17 14 16Z"/>
+    </svg>
     <div class="inner">
       <div class="avatar-wrap">
+        <svg class="ahat" viewBox="0 0 74 62" aria-hidden="true">
+          <defs><linearGradient id="hatred" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0505a"/><stop offset="1" stop-color="#8e2129"/></linearGradient></defs>
+          <path fill="url(#hatred)" d="M12 48C15 32 23 17 37 9C45 5 53 7 57 13C61 23 63 35 63 48Z"/>
+          <path fill="url(#hatred)" d="M40 8C28 4 15 10 9 22L15 25C21 17 29 13 41 13Z"/>
+          <rect x="6" y="44" width="62" height="14" rx="7" fill="#f3f1ee"/>
+          <circle cx="10" cy="26" r="7" fill="#f3f1ee"/>
+        </svg>
         <div class="avatar"><img src="avatar.jpg" alt="Kaiden's profile picture" width="104" height="104"></div>
         <img class="badge" src="badge.gif" alt="" width="76" height="76">
       </div>
 
       <h1>Kaiden</h1>
       <div class="meta">
-        <span class="handle">@imkaidenn</span><span class="dot" aria-hidden="true"></span>
+        <span class="handle">@1mkaiden</span><span class="dot" aria-hidden="true"></span>
         <span class="status" id="status" aria-live="polite"><i aria-hidden="true"></i><span id="status-txt">Online</span></span>
       </div>
       <p class="typed" aria-live="polite"><span id="type"></span><span class="caret" aria-hidden="true"></span></p>
 
-      <ul class="tags"><li>UGC creator</li><li>AI &amp; language apps</li><li>EN · AR</li></ul>
+      <ul class="tags"><li>UGC creator</li><li>Vibe coder</li><li>Editor</li></ul>
 
       <a class="np idle" id="np" target="_blank" rel="noopener" aria-live="polite">
         <span class="np-art" id="np-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
@@ -253,6 +304,7 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
       <a class="cta" href="https://discord.com/users/422796511902957570" target="_blank" rel="noopener">Say hi on Discord<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
       <p class="views" id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/></svg><span id="views-n"></span></p>
+      <p class="xmas" id="xmas" hidden></p>
     </div>
   </section>
 </main>
@@ -263,7 +315,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;  // only g
 const pad = n => String(n).padStart(2, '0');
 
 /* typewriter (decorative, runs even with reduce-motion: Kaiden's PC always reports it) */
-const lines = ['ugc creator', 'merry christmas ❄', 'making content for ai & language apps', 'english · arabic', 'welcome to my corner'];
+const lines = ['ugc creator', 'merry christmas ❄', 'vibe coder', 'editor', 'welcome to my corner'];
 const out = $('#type');
 let li = 0, ci = 0, del = false;
 function type() {
@@ -297,11 +349,37 @@ function blink() {
 }
 setTimeout(blink, 3500);
 
-/* snow: slow, soft flakes. Runs even with reduce-motion on; under 150 dots, paused while the tab is hidden. */
+/* fairy lights along the top: sagging wire, twinkling bulbs (CSS). Rebuilt only when the width changes. */
+const lights = $('#lights'), BULBS = ['#fff1d0', '#d23c45', '#f2c46b', '#3f9b6b'];
+let lightsW = 0;
+function buildLights() {
+  const w = innerWidth;
+  if (w === lightsW) return;
+  lightsW = w;
+  const n = Math.max(2, Math.round(w / 230)), S = w / n, sag = w < 600 ? 16 : 24, k = Math.max(4, Math.round(S / 36));
+  let wire = '', bulbs = '', j = 0;
+  for (let i = 0; i < n; i++) {
+    const x0 = i * S;
+    wire += `M${x0.toFixed(1)} 3Q${(x0 + S / 2).toFixed(1)} ${3 + 2 * sag} ${(x0 + S).toFixed(1)} 3`;
+    for (let b = 0; b < k; b++) {
+      const t = (b + .5) / k, x = (x0 + S * t).toFixed(1), y = 3 + 4 * sag * t * (1 - t), c = j++ % 4;
+      bulbs += `<g class="b" style="animation-duration:${(2.4 + Math.random() * 3).toFixed(2)}s;animation-delay:-${(Math.random() * 5).toFixed(2)}s">`
+        + `<circle cx="${x}" cy="${(y + 7).toFixed(1)}" r="11" fill="url(#halo${c})"/>`
+        + `<rect x="${(x - 1.6).toFixed(1)}" y="${y.toFixed(1)}" width="3.2" height="3" rx=".6" fill="#2b2b30"/>`
+        + `<ellipse cx="${x}" cy="${(y + 7).toFixed(1)}" rx="2.7" ry="4" fill="${BULBS[c]}"/></g>`;
+    }
+  }
+  lights.setAttribute('viewBox', `0 0 ${w} 64`);
+  lights.querySelector('.wire').setAttribute('d', wire);
+  lights.querySelector('.bulbs').innerHTML = bulbs;  // built from numbers only, no outside data
+}
+
+/* snow: slow, soft flakes plus a few rotating six-armed ones. Runs even with reduce-motion on; under 150 flakes, paused while the tab is hidden. */
 const cv = $('#snow'), g = cv.getContext('2d');
 let W, H, R, flakes = [], wind = 0, windTo = 0;
 addEventListener('pointermove', e => { windTo = (e.clientX / innerWidth - .5) * 1.4; });  // snow drifts toward the mouse
 function resize() {
+  buildLights();
   R = Math.min(devicePixelRatio || 1, 2);
   W = cv.width = innerWidth * R; H = cv.height = innerHeight * R;
   const n = Math.min(140, Math.round(innerWidth * innerHeight / 11000));
@@ -310,7 +388,23 @@ function resize() {
 function newFlake(anywhere) {
   const z = Math.random();
   return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8 * R, z, t: Math.random() * 6.3,
-           vy: (.25 + z * .8) * R, r: (.6 + z * 1.7) * R };
+           vy: (.25 + z * .8) * R, r: (.6 + z * 1.7) * R,
+           star: Math.random() < .12, L: (4 + z * 6) * R, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .012 };
+}
+function drawStar(f) {
+  const c = Math.cos(f.rot), s = Math.sin(f.rot), L = f.L;
+  g.setTransform(c, s, -s, c, f.x, f.y);
+  g.strokeStyle = `rgba(255,255,255,${.25 + f.z * .4})`;
+  g.lineWidth = .9 * R;
+  g.beginPath();
+  for (let k = 0; k < 6; k++) {
+    g.moveTo(0, 0); g.lineTo(0, -L);
+    g.moveTo(0, -.5 * L); g.lineTo(-.22 * L, -.72 * L);
+    g.moveTo(0, -.5 * L); g.lineTo(.22 * L, -.72 * L);
+    g.rotate(Math.PI / 3);  // path points are transformed as they are added
+  }
+  g.stroke();
+  g.setTransform(1, 0, 0, 1, 0, 0);
 }
 function frame(now) {
   if (!document.hidden) {
@@ -321,6 +415,7 @@ function frame(now) {
       f.t += .01; f.y += f.vy; f.x += Math.sin(f.t) * .35 * R - .1 * R + wind * (.4 + f.z) * R;
       if (f.x < -10 * R) f.x += W + 20 * R; else if (f.x > W + 10 * R) f.x -= W + 20 * R;
       if (f.y > H + 10 * R) Object.assign(f, newFlake(false));
+      if (f.star) { f.rot += f.vr; drawStar(f); continue; }
       g.fillStyle = `rgba(255,255,255,${.18 + f.z * .45})`;
       g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill();
     }
@@ -400,7 +495,8 @@ setInterval(tickActs, 1000);
 
 const STATUS = { online: ['Online', '--good'], idle: ['Idle', '--gold'], dnd: ['Do not disturb', '--berry'], offline: ['Offline', '--control'] };
 function showStatus(st) {
-  const [label, color] = STATUS[st] || STATUS.offline;
+  st = 'online';  // Kaiden wants the card to always say Online, whatever Discord reports
+  const [label, color] = STATUS[st];
   $('#status-txt').textContent = label;
   $('#status').style.setProperty('--dot', `var(${color})`);
   $('#status').classList.toggle('offline', st === 'offline' || !STATUS[st]);
@@ -446,6 +542,14 @@ card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0d
     $('#views').hidden = false;
   } catch { /* counter down: leave it hidden */ }
 })();
+
+/* christmas countdown from the visitor's local date; only shown in December */
+function xmasText(d) {
+  if (d.getMonth() !== 11) return '';
+  const n = 25 - d.getDate();
+  return n > 1 ? `${n} days until christmas` : n === 1 ? '1 day until christmas' : n === 0 ? 'merry christmas ❄' : 'happy holidays ❄';
+}
+{ const t = xmasText(new Date()); if (t) { $('#xmas').textContent = t; $('#xmas').hidden = false; } }
 
 let entered = false;
 function enter() {
