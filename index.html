@@ -26,13 +26,24 @@
   --serif:'Instrument Serif',ui-serif,Georgia,serif;
   --sans:'Inter',ui-sans-serif,system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
-  --out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.45,0,.2,1);
+  --out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.45,0,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --hair:rgb(255 255 255 / .08);   /* the one hairline colour for every 0 0 0 1px ring */
 }
+/* registered and non-inheriting: a pointermove write restyles only the card, not every descendant */
+@property --mx{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --my{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --rx{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --ry{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* shared press feel: hover in 200ms --out, press 100ms, release 320ms --spring */
+:where(.np,.act,.icons a,.cta,.suki-btn,.suki button,.avatar){--tt:.32s;--te:var(--spring)}
+:where(.np,.act,.icons a,.cta,.suki-btn,.suki button,.avatar):hover{--tt:.2s;--te:var(--out)}
+:where(.np,.act,.icons a,.cta,.suki-btn,.suki button):active{--tt:.1s;--te:var(--out)}
+@keyframes fadein{from{opacity:0}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ground);color-scheme:dark}
 body{min-height:100dvh;background:var(--ground);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:rgb(255 255 255 / .3);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
 /* cat cursor: black cat head; over links its eyes turn happy. Hotspot between the eyes. */
 html{cursor:url(cat.svg) 16 18,auto}
 a,button,[role=button]{cursor:url(cat-hover.svg) 16 18,pointer}
@@ -48,21 +59,25 @@ button{font:inherit;color:inherit;background:none;border:0}
 .js .lines path{stroke-dasharray:1;stroke-dashoffset:1}
 .awake .lines path{animation:draw 2.8s var(--out) forwards;animation-delay:var(--d,0s)}
 @keyframes draw{to{stroke-dashoffset:0}}
+/* #soft only on the paths that stop moving, and only once the draw-in is done; whiskers never get it */
+html:not(.js) .lines .still,.drawn .lines .still{filter:url(#soft)}
 @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
-.whisk{transform-box:view-box;animation:sway 9s var(--ease) infinite}
-.whisk.l{transform-origin:420px 690px}
-.whisk.r{transform-origin:580px 690px;animation-delay:-4.5s}
+.cat>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* each whisker side is its own svg root, so sway + breathe are compositor transforms; origins are the viewBox points 420/580,690 */
+.whisk{transform-origin:42% 69%;animation:sway 9s var(--ease) infinite,breathe 7s var(--ease) infinite}
+.whisk.r{transform-origin:58% 69%;animation-name:sway-r,breathe;animation-delay:-4.5s,0s}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
-.whisk.r{animation-name:sway-r}
 @keyframes sway-r{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg)}}
-.eye{transform-box:fill-box;transform-origin:center;transition:transform .9s var(--out)}
+/* iris and pupil are in different svgs, so the blink origin is the almond centre in viewBox units, not each one's fill-box */
+.eye{transform-box:view-box;transform-origin:330px 520px;transition:transform .9s var(--out)}
+.eye.r{transform-origin:670px 520px}
 .js body:not(.awake) .eye{transform:scaleY(.07)}              /* asleep on the boot screen */
 .eye.blink{transform:scaleY(.07);transition-duration:.09s}
 .eyes{animation:glow 6s var(--ease) infinite}
 @keyframes glow{0%,100%{opacity:.6}50%{opacity:.78}}
 
 .aura{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 40vmax at 50% 44%,rgb(255 255 255 / .045),transparent 70%);animation:breathe 9s var(--ease) infinite}
-.grain{position:fixed;inset:-120px;z-index:1;pointer-events:none;opacity:.075;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(1) infinite}
+.grain{position:fixed;inset:-120px;z-index:1;pointer-events:none;opacity:.075;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(1) infinite;will-change:transform}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-48px,32px)}40%{transform:translate(36px,-56px)}60%{transform:translate(-64px,-12px)}80%{transform:translate(24px,60px)}}
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 46%,transparent 35%,rgb(0 0 0 / .6) 75%,#000 100%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
@@ -73,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0}
 #lights .b{animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.28}}
 .orns{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.orn{position:absolute;top:-2px;left:var(--x);width:1px;height:var(--len);background:linear-gradient(rgb(255 255 255 / .05),rgb(255 255 255 / .3));transform-origin:50% 0;animation:swing var(--sw,6s) var(--ease) var(--dl,0s) infinite alternate}
+.orn{position:absolute;top:-2px;left:var(--x);width:1px;height:var(--len);background:linear-gradient(rgb(255 255 255 / .05),rgb(255 255 255 / .3));transform-origin:50% 0;animation:swing var(--sw,6s) var(--ease) var(--dl,0s) infinite alternate;will-change:transform}
 @keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 .orn b{position:absolute;top:100%;left:50%;width:var(--s);height:var(--s);margin:calc(var(--s) * .16) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle at 34% 30%,rgb(255 255 255 / .95),rgb(255 255 255 / .28) 16%,transparent 42%),radial-gradient(circle at 58% 64%,var(--c1,#ececf0),var(--c2,#5a5a62) 72%,var(--c3,#1b1b1f));box-shadow:0 0 24px -4px var(--gl,rgb(255 255 255 / .35)),inset -3px -5px 10px rgb(0 0 0 / .45)}
 .orn b::before{content:"";position:absolute;left:50%;top:calc(var(--s) * -.16);width:calc(var(--s) * .3);height:calc(var(--s) * .2);transform:translateX(-50%);border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#55555c,#d6d6dc 45%,#6a6a72)}
@@ -89,14 +104,23 @@ button{font:inherit;color:inherit;background:none;border:0}
 .snowcap{position:absolute;left:0;top:-12px;width:100%;height:36px;pointer-events:none;overflow:visible;filter:drop-shadow(0 3px 4px rgb(0 0 0 / .5))}
 .ahat{position:absolute;left:-16px;top:-31px;width:74px;height:62px;z-index:2;transform:rotate(-16deg);pointer-events:none;filter:drop-shadow(0 4px 5px rgb(0 0 0 / .55))}
 .xmas{margin-top:8px;font:400 11.5px var(--mono);color:var(--faint)}
-.views[hidden]+.xmas{margin-top:18px}
+/* entrance: lights and ornaments fade in on enter; hat and snowcap drop in last */
+.js body:not(.awake) :is(#lights,.orns){opacity:0}
+.awake :is(#lights,.orns){animation:fadein .8s var(--out) backwards}
+.card.show .snowcap{animation:drop .6s var(--spring) .85s backwards}
+.card.show .ahat{animation:drop-hat .6s var(--spring) .9s backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+@keyframes drop-hat{from{opacity:0;transform:translateY(-16px) rotate(-16deg)}}
 
 /* ---------- enter screen ---------- */
-#boot{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgb(3 3 4 / .7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:opacity .9s var(--out),visibility .9s}
+/* no backdrop-filter: it would re-blur the live snow under it every frame; a denser fill stands in for it */
+#boot{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgb(3 3 4 / .85);cursor:pointer;animation:fadein .6s var(--out)}
 .js #boot{display:grid}
-#boot.gone{opacity:0;visibility:hidden}
-.boot-in{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:transform .9s var(--out),filter .9s var(--out)}
-#boot.gone .boot-in{transform:scale(1.06);filter:blur(8px)}
+/* fade out with an animation too: a transition cannot start while the fade-in animation still owns opacity */
+#boot.gone{animation:fadeout .6s var(--out) forwards;visibility:hidden;transition:visibility 0s .6s}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:transform .6s var(--out)}
+#boot.gone .boot-in{transform:scale(1.06)}
 .boot-x{font:500 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--accent);padding-left:.42em}
 .boot-t{position:relative;font:italic 400 40px/1.1 var(--serif);color:var(--ink)}
 .boot-t::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(.3);opacity:.5;animation:line 3.2s var(--ease) infinite}
@@ -107,18 +131,21 @@ button{font:inherit;color:inherit;background:none;border:0}
 
 /* ---------- the card ---------- */
 .stage{position:relative;z-index:3;min-height:100dvh;display:grid;place-items:center;padding:28px 16px}
-.card{position:relative;width:100%;max-width:400px;border-radius:28px;background:linear-gradient(180deg,rgb(20 20 23 / .66),rgb(8 8 10 / .74));backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);box-shadow:0 0 0 1px rgb(255 255 255 / .06),inset 0 1px 0 rgb(255 255 255 / .06),0 50px 120px -30px #000}
-.js .card{opacity:0;transform:translateY(24px) scale(.97)}
-.js .card.show{opacity:1;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity 1s var(--out),transform 1s var(--out)}
-.card.show .inner>*{animation:rise .9s var(--out) backwards;animation-delay:calc(.25s + var(--i,0) * 70ms)}
-@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+.card{position:relative;width:100%;max-width:400px;border-radius:28px;background:linear-gradient(180deg,rgb(20 20 23 / .78),rgb(8 8 10 / .84));backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);box-shadow:0 0 0 1px var(--hair),inset 0 1px 0 rgb(255 255 255 / .06),0 50px 120px -30px #000;will-change:transform}
+/* same function list in both states so each part interpolates on its own */
+.js .card{opacity:0;transform:perspective(1000px) translateY(16px) scale(.98) rotateX(0deg) rotateY(0deg)}
+.js .card.show{opacity:1;transform:perspective(1000px) translateY(0) scale(1) rotateX(var(--rx)) rotateY(var(--ry));transition:opacity .7s var(--out),transform .7s var(--out)}
+.js .card.tilt{transition:opacity .7s var(--out),transform .2s var(--out)}   /* after the entrance: snappy tilt */
+.card.show .inner>*{animation:rise .7s var(--out) backwards;animation-delay:calc(.2s + var(--i,0) * 55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 /* soft light that follows the mouse across the glass */
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255 / .07),transparent 70%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;--mx:inherit;--my:inherit;background:radial-gradient(280px circle at var(--mx) var(--my),rgb(255 255 255 / .07),transparent 70%)}
 .card:hover::after{opacity:1}
 .inner{position:relative;padding:44px 28px 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
 
 .avatar-wrap{position:relative;margin-bottom:22px}
-.avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#141416;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 7px rgb(255 255 255 / .025),0 20px 44px -10px rgb(255 255 255 / .3)}
+.avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#141416;box-shadow:0 0 0 1px var(--hair),0 0 0 7px rgb(255 255 255 / .025),0 20px 44px -10px rgb(255 255 255 / .3);transition:transform var(--tt) var(--te)}
+.avatar:hover{transform:scale(1.03)}
 .avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .avatar-wrap .badge{position:absolute;right:-38px;bottom:-17px;width:76px;height:76px;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgb(0 0 0 / .6))}
 
@@ -127,11 +154,13 @@ h1{font:400 48px/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .handle{font:400 12.5px var(--mono);color:var(--muted)}
 .meta .dot{width:3px;height:3px;border-radius:50%;background:rgb(255 255 255 / .2)}
 .status{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--sans);color:var(--ink-2)}
-.status i{width:7px;height:7px;border-radius:50%;color:var(--dot,var(--good));background:currentColor;animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
-.status.offline i{animation:none}
+.status i{position:relative;width:7px;height:7px;border-radius:50%;color:var(--dot,var(--good));background:currentColor}
+/* the pulse is a ring that scales and fades (compositor only), not an animated box-shadow */
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3);opacity:0}}
+.status.offline i::after{display:none}
 
-.typed{margin:18px 0 14px;font:400 13px var(--mono);color:var(--ink-2);min-height:20px}
+.typed{margin:18px 0 14px;font:400 13px var(--mono);color:var(--ink-2);min-height:20px;text-wrap:balance}
 .caret{display:inline-block;width:1.5px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
@@ -141,9 +170,10 @@ h1{font:400 48px/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .tags li+li::before{content:"";display:inline-block;width:3px;height:3px;margin:0 11px;border-radius:50%;background:var(--accent);vertical-align:middle;opacity:.8}
 
 /* now playing (Spotify via Lanyard) and other Discord activities share one quiet row style */
-.np,.act{align-self:stretch;display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--wash);text-align:left;transition:background-color .4s,transform .5s var(--out)}
+.np,.act{align-self:stretch;display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--wash);text-align:left;transition:background-color .2s var(--out),transform var(--tt) var(--te)}
 .np{margin-bottom:10px;min-height:76px}
 a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
+a.np[href]:active,.act:active{transform:scale(.97)}
 .np.idle{display:none}  /* music box only shows while Spotify is playing */
 .np-art,.act-art{position:relative;flex:none;width:52px;height:52px}
 .np-art{display:grid;place-items:center;border-radius:12px;overflow:hidden;background:#141416;color:var(--faint)}
@@ -156,15 +186,15 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 .eq{display:none;align-items:flex-end;gap:2px;height:10px}
 .np:not(.idle) .eq{display:inline-flex}
 .np:not(.idle) .np-src>i{display:none}
-.eq b{width:2px;height:3px;border-radius:1px;background:var(--accent);animation:eq .8s ease-in-out infinite alternate}
+.eq b{width:2px;height:10px;border-radius:1px;background:var(--accent);transform:scaleY(.3);transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}
 .eq b:nth-child(2){animation-delay:-.3s}.eq b:nth-child(3){animation-delay:-.55s}
-@keyframes eq{to{height:10px}}
+@keyframes eq{to{transform:scaleY(1)}}
 .np-song,.act-name{font-weight:600;font-size:14px;color:var(--ink);margin-top:4px}
 .np-song,.np-artist,.act-txt>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .np-artist,.act-line{font:400 12px var(--mono);color:var(--muted)}
 .np-bar{display:none;height:2px;margin-top:9px;border-radius:2px;background:rgb(255 255 255 / .08);overflow:hidden}
 .np.timed .np-bar{display:block}
-.np-bar b{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+.np-bar b{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1s linear}
 .acts{align-self:stretch;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .acts:empty{display:none}
 .act{animation:rise .7s var(--out) backwards}
@@ -173,30 +203,36 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 .act-time{font:400 12px var(--mono);color:var(--accent)}
 
 .icons{display:flex;justify-content:center;gap:10px;margin:16px 0 18px}
-.icons a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);background:var(--wash);transition:color .35s,background-color .35s,transform .5s var(--out),box-shadow .5s var(--out)}
-.icons a:hover{color:var(--accent);background:rgb(255 255 255 / .1);transform:translateY(-3px);box-shadow:0 10px 24px -8px rgb(255 255 255 / .35)}
+.icons a{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);background:var(--wash);transition:color .2s var(--out),background-color .2s var(--out),transform var(--tt) var(--te)}
+.icons a:hover{color:var(--accent);background:rgb(255 255 255 / .1);transform:translateY(-3px)}
 .icons a:active{transform:scale(.94)}
-.icons svg{width:18px;height:18px;fill:currentColor;transition:transform .5s var(--out)}
+/* hover glow: a pre-painted shadow on a pseudo-element that only fades, instead of animating box-shadow */
+.icons a::after,.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--tt) var(--out)}
+.icons a::after{box-shadow:0 10px 24px -8px rgb(255 255 255 / .35)}
+.icons a:hover::after,.cta:hover::after{opacity:1}
+.icons svg{width:18px;height:18px;fill:currentColor;transition:transform var(--tt) var(--te)}
 .icons a:hover svg{transform:scale(1.1)}
-@media (max-width:400px){.inner{padding:38px 20px 22px}.tags{font-size:10px;letter-spacing:.08em}.tags li+li::before{margin:0 7px}.icons{gap:6px}.icons a{width:42px;height:42px}}  /* six icons fit a 375px phone */
+@media (max-width:400px){.inner{padding:38px 20px 22px}.tags{font-size:10px;letter-spacing:.08em}.tags li+li::before{margin:0 7px}.icons{gap:6px}.icons a{width:38px;height:38px}}  /* six icons fit a 375px phone */
 
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;min-height:50px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#0a0a0b;font:600 14px/1.2 var(--sans);letter-spacing:.01em;transition:background-color .4s,transform .5s var(--out),box-shadow .5s var(--out)}
-.cta svg{width:16px;height:16px;transition:transform .5s var(--out)}
-.cta:hover{background:#fff;transform:translateY(-2px);box-shadow:0 14px 34px -12px rgb(255 255 255 / .6)}
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;min-height:50px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#0a0a0b;font:600 14px/1.2 var(--sans);letter-spacing:.01em;transition:background-color .2s var(--out),transform var(--tt) var(--te)}
+.cta::after{box-shadow:0 14px 34px -12px rgb(255 255 255 / .6)}
+.cta svg{width:16px;height:16px;transition:transform var(--tt) var(--te)}
+.cta:hover{background:#fff;transform:translateY(-2px)}
 .cta:hover svg{transform:translateX(3px)}
 .cta:active{transform:scale(.98)}
 .cta:focus-visible{outline-offset:4px;border-radius:999px}
 
 /* ---------- "Play with Suki": the whole page becomes the play area; the pointer holds a ball of yarn. PC only. ---------- */
-.suki-btn{display:none;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--wash);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .07);color:var(--ink-2);font:500 13px/1.2 var(--sans);transition:background-color .4s,color .4s,transform .5s var(--out)}
+.suki-btn{display:none;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:40px;padding:9px 18px;border-radius:999px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink-2);font:500 13px/1.2 var(--sans);transition:background-color .2s var(--out),color .2s var(--out),transform var(--tt) var(--te)}
 @media (hover:hover) and (pointer:fine){.suki-btn{display:inline-flex}}   /* phones and tablets never see it */
-.suki-btn svg{width:15px;height:15px;fill:currentColor;transition:transform .5s var(--out)}
+.suki-btn svg{width:15px;height:15px;fill:currentColor;transition:transform var(--tt) var(--te)}
 .suki-btn:hover{background:var(--wash-2);color:var(--ink);transform:translateY(-1px)}
 .suki-btn:hover svg{transform:rotate(-12deg) scale(1.08)}
 .suki-btn:active{transform:scale(.97)}
 .suki-btn:focus-visible{border-radius:999px}
-.stage{transition:opacity .5s var(--out),filter .5s var(--out)}
-.suki-on .stage{opacity:.25;filter:blur(3px);pointer-events:none}
+.stage{transition:opacity .5s var(--out)}
+.suki-on .stage{opacity:.25;pointer-events:none}
+.suki-on .stage *,.suki-on .stage *::before,.suki-on .stage *::after{animation-play-state:paused}   /* nothing behind the game keeps animating */
 .cat,.orns,#lights,#snow{transition:opacity .5s}
 .suki-on .cat,.suki-on .orns,.suki-on #lights,.suki-on #snow{opacity:.3}   /* the big glowing eyes and the snow would fight the yarn and the arc */
 .suki{position:fixed;inset:0;z-index:10;cursor:none;opacity:0;transition:opacity .4s var(--out)}   /* the yarn is the cursor */
@@ -205,30 +241,34 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
 .suki:has(.suki-res:not([hidden])),.suki-hud>*{cursor:url(cat.svg) 16 18,auto}   /* result panel up or over the HUD: the yarn no longer marks the pointer */
 #suki-cv{position:absolute;inset:0;display:block;width:100%;height:100%}
 .suki-hud{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;font:400 12px/1.4 var(--mono);color:var(--ink-2)}
-.suki-hud>*{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:16px;background:rgb(0 0 0 / .5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgb(255 255 255 / .06)}
+.suki-hud>*{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:18px;background:rgb(6 6 8 / .86);box-shadow:0 0 0 1px var(--hair)}   /* no backdrop-filter: it sits over the live game canvas */
 .suki-l{flex-direction:column;align-items:flex-start;gap:2px}
 .suki-hint{font-size:11px;color:var(--faint)}
 .suki-r{padding-right:6px}
-.suki button{pointer-events:auto;padding:5px 12px;border-radius:999px;background:var(--wash-2);color:var(--ink);font:500 12px/1.2 var(--sans);transition:background-color .4s}
+.suki button{pointer-events:auto;padding:5px 12px;border-radius:999px;background:var(--wash-2);color:var(--ink);font:500 12px/1.2 var(--sans);transition:background-color .2s var(--out),transform var(--tt) var(--te)}
 .suki button:hover{background:rgb(255 255 255 / .12)}
+.suki button:active{transform:scale(.97)}
 .suki button:focus-visible{border-radius:999px}
-.suki-res{position:absolute;left:50%;top:42%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 28px 20px;border-radius:22px;transform:translate(-50%,-50%);background:linear-gradient(180deg,rgb(20 20 23 / .82),rgb(8 8 10 / .88));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgb(255 255 255 / .07),0 40px 90px -30px #000;text-align:center;animation:fade .5s var(--out)}
+.suki-res{position:absolute;left:50%;top:42%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 28px 20px;border-radius:18px;transform:translate(-50%,-50%);background:linear-gradient(180deg,rgb(20 20 23 / .95),rgb(8 8 10 / .97));box-shadow:0 0 0 1px var(--hair),0 40px 90px -30px #000;text-align:center;animation:pop .5s var(--out)}   /* no backdrop-filter over the live canvas */
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
 .suki-res[hidden]{display:none}
-.suki-msg{font:400 28px/1.15 var(--serif);color:var(--ink)}
+.suki-msg{font:400 28px/1.15 var(--serif);color:var(--ink);text-wrap:balance}
 .suki-sub{font:400 12px var(--mono);color:var(--muted)}
 .suki-res div{display:flex;gap:10px;margin-top:12px}
 .suki .suki-again{background:var(--ink);color:#0a0a0b}
 .suki .suki-again:hover{background:#fff}
 
-.views{margin-top:18px;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);color:var(--faint)}
-.views[hidden]{display:none}
+.views{margin-top:18px;min-height:18px;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);color:var(--faint)}
+.views[hidden]{display:inline-flex;visibility:hidden}   /* keeps its row height, so the count arriving late does not shift the card */
 .views svg{width:14px;height:14px;fill:currentColor}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <!-- the black cat: thin glowing line art, white eyes that follow the mouse and blink -->
-<svg class="cat" viewBox="0 0 1000 1000" aria-hidden="true">
+<!-- the cat is a stack of sibling <svg>s: each animation (breathe, sway, glow) sits on an svg root, so it runs on the compositor and each filter rasterises once -->
+<div class="cat" aria-hidden="true">
+<svg class="lines" viewBox="0 0 1000 1000">
   <defs>
     <radialGradient id="iris" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e4e4e8"/><stop offset="1" stop-color="#8a8a92"/></radialGradient>
     <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -236,26 +276,27 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
     <clipPath id="almondL"><path d="M262 520Q330 448 398 520Q330 592 262 520Z"/></clipPath>
     <clipPath id="almondR"><path d="M602 520Q670 448 738 520Q670 592 602 520Z"/></clipPath>
   </defs>
-  <g class="lines" filter="url(#soft)">
-    <path pathLength="1" style="--d:.1s" d="M500 880C300 880 140 760 140 570C140 450 185 360 235 305L205 95L395 228C450 214 550 214 605 228L795 95L765 305C815 360 860 450 860 570C860 760 700 880 500 880Z"/>
-    <path pathLength="1" style="--d:.7s" d="M248 272L234 152L350 236"/>
-    <path pathLength="1" style="--d:.7s" d="M752 272L766 152L650 236"/>
-    <path pathLength="1" style="--d:1.1s" d="M476 648L524 648L500 672Z"/>
-    <path pathLength="1" style="--d:1.2s" d="M500 672C500 700 482 712 462 708M500 672C500 700 518 712 538 708"/>
-    <g class="whisk l"><path pathLength="1" style="--d:1.3s" d="M420 676L80 628"/><path pathLength="1" style="--d:1.4s" d="M420 690L66 700"/><path pathLength="1" style="--d:1.5s" d="M424 704L100 772"/></g>
-    <g class="whisk r"><path pathLength="1" style="--d:1.3s" d="M580 676L920 628"/><path pathLength="1" style="--d:1.4s" d="M580 690L934 700"/><path pathLength="1" style="--d:1.5s" d="M576 704L900 772"/></g>
-  </g>
-  <g class="eyes" filter="url(#glow)">
-    <g class="eye">
-      <path d="M262 520Q330 448 398 520Q330 592 262 520Z" fill="url(#iris)"/>
-      <g clip-path="url(#almondL)"><g id="pupilL"><ellipse cx="330" cy="520" rx="8" ry="31" fill="#060504"/><circle cx="341" cy="503" r="4" fill="#ffffff" opacity=".85"/></g></g>
-    </g>
-    <g class="eye">
-      <path d="M602 520Q670 448 738 520Q670 592 602 520Z" fill="url(#iris)"/>
-      <g clip-path="url(#almondR)"><g id="pupilR"><ellipse cx="670" cy="520" rx="8" ry="31" fill="#060504"/><circle cx="681" cy="503" r="4" fill="#ffffff" opacity=".85"/></g></g>
-    </g>
+  <g class="still">
+  <path pathLength="1" style="--d:.1s" d="M500 880C300 880 140 760 140 570C140 450 185 360 235 305L205 95L395 228C450 214 550 214 605 228L795 95L765 305C815 360 860 450 860 570C860 760 700 880 500 880Z"/>
+  <path pathLength="1" style="--d:.7s" d="M248 272L234 152L350 236"/>
+  <path pathLength="1" style="--d:.7s" d="M752 272L766 152L650 236"/>
+  <path pathLength="1" style="--d:1.1s" d="M476 648L524 648L500 672Z"/>
+  <path pathLength="1" style="--d:1.2s" d="M500 672C500 700 482 712 462 708M500 672C500 700 518 712 538 708"/>
   </g>
 </svg>
+<svg class="lines whisk l" viewBox="0 0 1000 1000"><path pathLength="1" style="--d:1.3s" d="M420 676L80 628"/><path pathLength="1" style="--d:1.4s" d="M420 690L66 700"/><path pathLength="1" style="--d:1.5s" d="M424 704L100 772"/></svg>
+<svg class="lines whisk r" viewBox="0 0 1000 1000"><path pathLength="1" style="--d:1.3s" d="M580 676L920 628"/><path pathLength="1" style="--d:1.4s" d="M580 690L934 700"/><path pathLength="1" style="--d:1.5s" d="M576 704L900 772"/></svg>
+<!-- #glow sits on the static irises only; the moving pupils are an unfiltered sibling svg, so they never re-blur -->
+<svg class="eyes" viewBox="0 0 1000 1000">
+  <g class="eye"><path d="M262 520Q330 448 398 520Q330 592 262 520Z" fill="url(#iris)" filter="url(#glow)"/></g>
+  <g class="eye r"><path d="M602 520Q670 448 738 520Q670 592 602 520Z" fill="url(#iris)" filter="url(#glow)"/></g>
+</svg>
+<!-- highlight opacity .6, not .85: the pupils no longer share the irises' .6-.78 glow fade -->
+<svg viewBox="0 0 1000 1000">
+  <g class="eye"><g clip-path="url(#almondL)"><g id="pupilL"><ellipse cx="330" cy="520" rx="8" ry="31" fill="#060504"/><circle cx="341" cy="503" r="4" fill="#ffffff" opacity=".6"/></g></g></g>
+  <g class="eye r"><g clip-path="url(#almondR)"><g id="pupilR"><ellipse cx="670" cy="520" rx="8" ry="31" fill="#060504"/><circle cx="681" cy="503" r="4" fill="#ffffff" opacity=".6"/></g></g></g>
+</svg>
+</div>
 <div class="aura" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="vig" aria-hidden="true"></div>
@@ -328,6 +369,7 @@ a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
       <nav class="icons" aria-label="Socials">
         <a href="https://www.tiktok.com/@1mkaiden_" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.840-.02 8.75-.08 1.4-.54 2.79-1.350 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
         <a href="https://www.instagram.com/kaiden_._._/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a href="https://x.com/ImKaidenn" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
         <a href="https://github.com/imKaidenn" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
         <a href="https://discord.com/users/422796511902957570" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
         <a href="https://open.spotify.com/user/31ifahtnp6d2uooscxyvyrxk7ppa" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.820-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.260 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
@@ -378,14 +420,15 @@ function type() {
 
 /* the cat's eyes: pupils ease toward the mouse; with no mouse for a while they wander on their own */
 const pupils = [$('#pupilL'), $('#pupilR')], eyes = document.querySelectorAll('.eye');
-let tx = 0, ty = 0, ex = 0, ey = 0, lastMove = -1e9;
-addEventListener('pointermove', e => {
-  tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; lastMove = performance.now();
-});
-function lookAround(now) {
+let tx = 0, ty = 0, ex = 0, ey = 0, lastMove = -1e9, pupX = NaN, pupY = NaN;
+function lookAround(now, k) {   // k = elapsed time in 60fps frames
   if (now - lastMove > 4000) { tx = Math.sin(now / 2600) * .7; ty = Math.sin(now / 3700) * .5; }
-  ex += (tx - ex) * .05; ey += (ty - ey) * .05;
-  const t = `translate(${(ex * 30).toFixed(2)} ${(ey * 7).toFixed(2)})`;
+  const a = 1 - Math.pow(.95, k);
+  ex += (tx - ex) * a; ey += (ty - ey) * a;
+  const x = ex * 30, y = ey * 7;
+  if (Math.abs(x - pupX) < .05 && Math.abs(y - pupY) < .05) return;   // too small to see: skip the SVG write
+  pupX = x; pupY = y;
+  const t = `translate(${x.toFixed(2)} ${y.toFixed(2)})`;
   pupils.forEach(p => p.setAttribute('transform', t));
 }
 function blink() {
@@ -425,25 +468,36 @@ function buildLights() {
 
 /* snow: slow, soft flakes plus a few rotating six-armed ones. Runs even with reduce-motion on; under 150 flakes, paused while the tab is hidden. */
 const cv = $('#snow'), g = cv.getContext('2d');
-let W, H, R, flakes = [], wind = 0, windTo = 0;
-addEventListener('pointermove', e => { windTo = (e.clientX / innerWidth - .5) * 1.4; });  // snow drifts toward the mouse
+let W, H, R, flakes = [], wind = 0, windTo = 0, resizeRaf = 0, lastT = 0, snowDrawn = true;
+// one passive listener for the eyes and the snow
+addEventListener('pointermove', e => {
+  tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; lastMove = performance.now();
+  windTo = (e.clientX / innerWidth - .5) * 1.4;  // snow drifts toward the mouse
+}, { passive: true });
 function resize() {
   buildLights();
-  R = Math.min(devicePixelRatio || 1, 2);
-  W = cv.width = innerWidth * R; H = cv.height = innerHeight * R;
+  const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * r), h = Math.round(innerHeight * r);
   const n = Math.min(140, Math.round(innerWidth * innerHeight / 11000));
-  flakes = Array.from({ length: n }, () => newFlake(true));
+  if (flakes.length && W && H) {   // rescale the flakes already falling instead of rebuilding them
+    const sx = w / W, sy = h / H, sr = r / R;
+    for (const f of flakes) { f.x *= sx; f.y *= sy; f.vy *= sr; f.r *= sr; f.L *= sr; }
+  }
+  R = r; W = cv.width = w; H = cv.height = h;
+  while (flakes.length < n) flakes.push(newFlake(true));
+  flakes.length = n;
 }
+const queueResize = () => { resizeRaf ||= requestAnimationFrame(() => { resizeRaf = 0; resize(); }); };
 function newFlake(anywhere) {
-  const z = Math.random();
+  const z = Math.random(), star = Math.random() < .12;
   return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8 * R, z, t: Math.random() * 6.3,
            vy: (.25 + z * .8) * R, r: (.6 + z * 1.7) * R,
-           star: Math.random() < .12, L: (4 + z * 6) * R, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .012 };
+           star, L: (4 + z * 6) * R, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .012,
+           fill: `rgba(255,255,255,${(star ? .25 + z * .4 : .18 + z * .45).toFixed(3)})` };   // built once, not per frame
 }
 function drawStar(f) {
   const c = Math.cos(f.rot), s = Math.sin(f.rot), L = f.L;
   g.setTransform(c, s, -s, c, f.x, f.y);
-  g.strokeStyle = `rgba(255,255,255,${.25 + f.z * .4})`;
+  g.strokeStyle = f.fill;
   g.lineWidth = .9 * R;
   g.beginPath();
   for (let k = 0; k < 6; k++) {
@@ -455,23 +509,31 @@ function drawStar(f) {
   g.stroke();
   g.setTransform(1, 0, 0, 1, 0, 0);
 }
-function frame(now) {
+function frame(now = 0) {
+  const k = lastT ? Math.min(now - lastT, 50) / (1000 / 60) : 1;   // motion is tuned per 60fps frame; scale by real time (max 50ms)
+  lastT = now;
   if (!document.hidden) {
-    lookAround(now || 0);
-    wind += (windTo - wind) * .02;
-    g.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.t += .01; f.y += f.vy; f.x += Math.sin(f.t) * .35 * R - .1 * R + wind * (.4 + f.z) * R;
-      if (f.x < -10 * R) f.x += W + 20 * R; else if (f.x > W + 10 * R) f.x -= W + 20 * R;
-      if (f.y > H + 10 * R) Object.assign(f, newFlake(false));
-      if (f.star) { f.rot += f.vr; drawStar(f); continue; }
-      g.fillStyle = `rgba(255,255,255,${.18 + f.z * .45})`;
-      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill();
+    if (Math.min(devicePixelRatio || 1, 2) !== R) queueResize();   // moved to a screen with another pixel ratio
+    lookAround(now, k);
+    if (document.body.classList.contains('suki-on')) {   // the game covers the page: stop drawing snow
+      if (snowDrawn) { g.clearRect(0, 0, W, H); snowDrawn = false; }
+    } else {
+      snowDrawn = true;
+      wind += (windTo - wind) * (1 - Math.pow(.98, k));
+      g.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.t += .01 * k; f.y += f.vy * k; f.x += (Math.sin(f.t) * .35 * R - .1 * R + wind * (.4 + f.z) * R) * k;
+        if (f.x < -10 * R) f.x += W + 20 * R; else if (f.x > W + 10 * R) f.x -= W + 20 * R;
+        if (f.y > H + 10 * R) Object.assign(f, newFlake(false));
+        if (f.star) { f.rot += f.vr * k; drawStar(f); continue; }
+        g.fillStyle = f.fill;
+        g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill();
+      }
     }
   }
   requestAnimationFrame(frame);
 }
-addEventListener('resize', resize);
+addEventListener('resize', queueResize);
 resize(); frame();
 
 /* now playing: Spotify, read from Discord (Discord's Spotify connection) through Lanyard; Kaiden must stay in the Lanyard server. */
@@ -562,20 +624,35 @@ async function poll() {
 }
 setInterval(() => {
   const p = track?.start && track?.end ? (Date.now() - track.start) / (track.end - track.start) : 0;
-  $('#np-bar').style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+  $('#np-bar').style.transform = `scaleX(${Math.max(0, Math.min(1, p))})`;
   np.classList.toggle('timed', !!(track?.start && track?.end));
 }, 1000);
-poll(); setInterval(poll, 15000);
+const firstPoll = poll(); setInterval(poll, 15000);
 
 /* stagger the card's rows in; tilt the card (large motion, so gated on reduce-motion) and move the glass light */
 const card = $('#card');
 [...document.querySelectorAll('.inner > *')].forEach((el, i) => el.style.setProperty('--i', i));
+// the rect is measured once per pointerenter (and again after a resize, scroll, card resize or the end of the entrance), and the styles are written once per frame
+let cardBox = null, cardX = .5, cardY = 0, cardMouse = false, cardRaf = 0;
+const measureCard = () => { cardBox = card.getBoundingClientRect(); }, forgetCard = () => { cardBox = null; };
+card.addEventListener('pointerenter', measureCard);
+addEventListener('resize', forgetCard, { passive: true });
+addEventListener('scroll', forgetCard, { passive: true });
+new ResizeObserver(forgetCard).observe(card);   // Lanyard rows coming and going resize the card and re-centre it
+function paintCard() {
+  cardRaf = 0;
+  card.style.setProperty('--mx', cardX * 100 + '%'); card.style.setProperty('--my', cardY * 100 + '%');
+  if (!still && cardMouse) { card.style.setProperty('--ry', (cardX - .5) * 6 + 'deg'); card.style.setProperty('--rx', (.5 - cardY) * 6 + 'deg'); }
+}
 card.addEventListener('pointermove', e => {
-  const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-  card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
-  if (!still && e.pointerType === 'mouse') { card.style.setProperty('--ry', (x - .5) * 6 + 'deg'); card.style.setProperty('--rx', (.5 - y) * 6 + 'deg'); }
+  if (!cardBox) measureCard();
+  cardX = (e.clientX - cardBox.left) / cardBox.width; cardY = (e.clientY - cardBox.top) / cardBox.height; cardMouse = e.pointerType === 'mouse';
+  cardRaf ||= requestAnimationFrame(paintCard);
+}, { passive: true });
+card.addEventListener('pointerleave', () => {
+  cancelAnimationFrame(cardRaf); cardRaf = 0;
+  card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
 });
-card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
 
 /* visitor count (abacus.jasoncameron.dev, free, no account). One view per browser session;
    anything not on kaiden.space uses a separate test counter so local testing does not add views. */
@@ -601,13 +678,19 @@ function xmasText(d) {
 { const t = xmasText(new Date()); if (t) { $('#xmas').textContent = t; $('#xmas').hidden = false; } }
 
 let entered = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
 function enter() {
   if (entered) return;  // Enter then Space/click during the fade would start a second typewriter
   entered = true;
   $('#boot').classList.add('gone');
   document.body.classList.add('awake');  // the cat wakes up: lines draw in, eyes open
-  card.classList.add('show');
-  type();
+  setTimeout(() => document.body.classList.add('drawn'), 4100);  // draw-in done (last still path: 1.2s delay + 2.8s): #soft goes back on
+  // card at +120ms, but not before the first Lanyard poll (max 600ms), so late rows do not re-centre it
+  Promise.all([Promise.race([firstPoll, wait(600)]), wait(120)]).then(() => {
+    card.classList.add('show');
+    setTimeout(() => { card.classList.add('tilt'); forgetCard(); }, 700);  // entrance done: the tilt switches to a 200ms transition, and a box measured mid-entrance is dropped
+    type();
+  });
 }
 $('#boot').addEventListener('click', enter, { once: true });
 $('#boot').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
