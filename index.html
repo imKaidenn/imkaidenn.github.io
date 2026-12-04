@@ -5,218 +5,227 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kaiden</title>
 <meta name="description" content="Kaiden — links and socials.">
-<meta name="theme-color" content="#0c0c0e">
+<meta name="theme-color" content="#050506">
 <meta property="og:title" content="kaiden">
 <meta property="og:description" content="links and socials">
 <meta property="og:url" content="https://kaiden.space/">
-<meta property="og:image" content="https://kaiden.space/bg.webp">
+<meta property="og:image" content="https://kaiden.space/avatar.jpg">
 <link rel="canonical" href="https://kaiden.space/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0c0e'/%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%23f4f4f5' stroke-width='8' stroke-dasharray='30 14'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050506'/%3E%3Cpath d='M20 80V22l18 16h24l18-16v58z' fill='none' stroke='%23f5f5f4' stroke-width='5' stroke-linejoin='round'/%3E%3Cellipse cx='38' cy='57' rx='7' ry='4' fill='%23f5f5f4'/%3E%3Cellipse cx='62' cy='57' rx='7' ry='4' fill='%23f5f5f4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Tokens from the Kairo dashboard (v8 "Kairo Cockpit"): black, white, gray; good / info kept quiet. */
+/* "Minimal noir": black and white only; white is the accent (the cat's eyes glow white). */
 :root{
-  --ground:#0c0c0e;--surface:rgb(16 16 20 / .6);--surface-strong:#1f1f23;
-  --line:rgb(255 255 255 / .09);--line-strong:rgb(255 255 255 / .16);
-  --ink:#f4f4f5;--ink-2:#cfcfd4;--muted:#a3a3a3;--faint:#8f8f97;--control:#74747e;
-  --light:#fff;--sys:#f4f4f5;--on-accent:#0c0c0e;--hover:rgb(244 244 245 / .08);
-  --good:#8fcfae;--info:#9dbfe0;
-  --gold:#f3c97a;--berry:#e5615b;--pine:#79c79a;--ice:#a9cdf5;   /* Christmas lights, warm like the candle in the photo */
+  --ground:#050506;
+  --ink:#f5f5f4;--ink-2:#c9c9ce;--muted:#8e8e95;--faint:#7d7d84;
+  --accent:#f4f4f5;--accent-deep:#9a9aa2;
+  --good:#7fd1a1;--gold:#f2c46b;--berry:#ef6b64;--control:#76767e;
+  --wash:rgb(255 255 255 / .035);--wash-2:rgb(255 255 255 / .06);
+  --serif:'Instrument Serif',ui-serif,Georgia,serif;
   --sans:'Inter',ui-sans-serif,system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
-  --hud:'Chakra Petch','Inter',ui-sans-serif,system-ui,sans-serif;
-  --ease:cubic-bezier(.25,1,.5,1);--out:cubic-bezier(.16,1,.3,1);
+  --out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.45,0,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ground);color-scheme:dark}
-body{min-height:100dvh;background:var(--ground) url(bg.webp) 42% center/cover fixed;color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-::selection{background:rgb(255 255 255 / .22);color:#fff}
-:focus-visible{outline:2px solid rgb(255 255 255 / .6);outline-offset:2px;border-radius:4px}
+body{min-height:100dvh;background:var(--ground);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgb(255 255 255 / .3);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 /* custom cursor (cursor.cur carries its own hotspot) */
 html{cursor:url(cursor.cur),auto}
 a,button,[role=button]{cursor:url(cursor.cur),pointer}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* falling snow, drawn over the street-lamp photo */
+/* ---------- background: the black cat, drawn in code ---------- */
+/* Ambient motion here is NOT gated on prefers-reduced-motion: Kaiden's PC always reports it and he wants it. */
+.cat{position:fixed;left:50%;top:50%;z-index:0;width:min(170vh,1800px);aspect-ratio:1;transform:translate(-50%,-47%);pointer-events:none;overflow:visible}
+@media (max-aspect-ratio:3/4){.cat{width:190vw;transform:translate(-50%,-50%)}.lines{stroke-width:1.8}}
+.lines{fill:none;stroke:rgb(255 255 255 / .17);stroke-width:.85;stroke-linecap:round;stroke-linejoin:round;animation:breathe 7s var(--ease) infinite}
+/* no vector-effect:non-scaling-stroke: it breaks pathLength dashes, so width is in viewBox units (~1.3px at desktop size) */
+.js .lines path{stroke-dasharray:1;stroke-dashoffset:1}
+.awake .lines path{animation:draw 2.8s var(--out) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+.whisk{transform-box:view-box;animation:sway 9s var(--ease) infinite}
+.whisk.l{transform-origin:420px 690px}
+.whisk.r{transform-origin:580px 690px;animation-delay:-4.5s}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
+.whisk.r{animation-name:sway-r}
+@keyframes sway-r{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg)}}
+.eye{transform-box:fill-box;transform-origin:center;transition:transform .9s var(--out)}
+.js body:not(.awake) .eye{transform:scaleY(.07)}              /* asleep on the boot screen */
+.eye.blink{transform:scaleY(.07);transition-duration:.09s}
+.eyes{animation:glow 6s var(--ease) infinite}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:.78}}
+
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 40vmax at 50% 44%,rgb(255 255 255 / .045),transparent 70%);animation:breathe 9s var(--ease) infinite}
+.grain{position:fixed;inset:-120px;z-index:1;pointer-events:none;opacity:.075;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-48px,32px)}40%{transform:translate(36px,-56px)}60%{transform:translate(-64px,-12px)}80%{transform:translate(24px,60px)}}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 46%,transparent 35%,rgb(0 0 0 / .6) 75%,#000 100%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(38vmax 30vmax at 24% 84%,rgb(243 180 90 / .18),transparent 70%);animation:flicker 5s ease-in-out infinite}
-@keyframes flicker{0%,100%{opacity:.85}30%{opacity:1}45%{opacity:.75}70%{opacity:.95}}
-.scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(rgb(255 255 255 / .04) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(ellipse at center,rgb(12 12 14 / .15),rgb(12 12 14 / .6))}
 
-.eyebrow{font:600 12px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-
-/* Kairo sigil */
-.sigil{display:inline-block;line-height:0;flex:none}
-.sigil svg{width:var(--s,26px);height:var(--s,26px);overflow:visible}
-.sigil-ring{fill:none;stroke:var(--sys);stroke-width:var(--sw,4.5);transform-origin:50px 50px}
-.sigil-hex{fill:var(--surface-strong);stroke:var(--info);stroke-width:calc(var(--sw,4.5)*.7)}
-.sigil-halo{fill:var(--info);opacity:.28}
-.sigil-core{fill:var(--light)}
-.sigil.thinking .sigil-ring{stroke:var(--info);animation:step 2.4s infinite}
-.sigil.thinking .sigil-core{opacity:.35}
-@keyframes step{0%{transform:rotate(0)}16.67%{transform:rotate(60deg)}33.33%{transform:rotate(120deg)}50%{transform:rotate(180deg)}66.67%{transform:rotate(240deg)}83.33%{transform:rotate(300deg)}100%{transform:rotate(360deg)}}
-
-/* active frame: 12px chamfer top-right, one white tick */
-.frame{position:relative;min-width:0;box-shadow:0 30px 70px rgb(0 0 0 / .45),0 0 30px rgb(243 201 122 / .08)}
-.frame::before{content:"";position:absolute;left:0;top:-1px;width:28px;height:2px;background:var(--sys);z-index:2}
-.frame-in{--ch:12px;padding:1px;background:var(--line-strong);clip-path:polygon(0 0,calc(100% - var(--ch)) 0,100% var(--ch),100% 100%,0 100%)}
-.frame-body{background:var(--surface) linear-gradient(rgb(255 255 255 / .04),transparent 1px);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);position:relative;clip-path:polygon(0 0,calc(100% - var(--ch) + .6px) 0,100% calc(var(--ch) - .6px),100% 100%,0 100%)}
-
-.btn-sys{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px 20px;background:var(--sys);color:var(--on-accent);font:600 14px/1.2 var(--hud);letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);transition:background-color .3s,transform .3s var(--out);position:relative;overflow:hidden}
-.btn-sys:hover{background:#fff8ec}
-.btn-sys::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgb(243 201 122 / .6) 50%,transparent 65%);transform:translateX(-110%)}
-.btn-sys:hover::after{transform:translateX(110%);transition:transform .9s var(--out)}
-.btn-sys:active{transform:scale(.97)}
-.btn-sys:focus-visible{outline:2px solid var(--on-accent);outline-offset:-4px}
-.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:1px solid var(--sys);font:600 14px/1.2 var(--hud);letter-spacing:.06em;text-transform:uppercase}
-
-/* light that follows the mouse across the glass */
-.frame-body::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgb(255 240 215 / .09),transparent 70%)}
-.card:hover .frame-body::after{opacity:1}
-
-/* fairy lights strung along the top of the card */
-.lights{position:absolute;left:0;top:-4px;width:100%;height:44px;z-index:3;pointer-events:none;overflow:visible}
-.lights path{fill:none;stroke:rgb(20 22 20 / .85);stroke-width:1.5}
-.lights .bulb{fill:currentColor;animation:twinkle 2.8s ease-in-out infinite;animation-delay:var(--d)}
-.lights .cap{fill:#3a3f39}
-@keyframes twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 5px currentColor)}50%{opacity:.4;filter:none}}
-
-/* enter */
-#boot{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgb(0 0 0 / .8);backdrop-filter:blur(6px);cursor:pointer;transition:opacity .6s var(--out),visibility .6s}
+/* ---------- enter screen ---------- */
+#boot{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgb(3 3 4 / .7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:opacity .9s var(--out),visibility .9s}
 .js #boot{display:grid}
 #boot.gone{opacity:0;visibility:hidden}
-.boot-in{transition:transform .6s var(--out),filter .6s var(--out)}
-#boot.gone .boot-in{transform:scale(1.08);filter:blur(6px)}
-.boot-in .xmas{color:var(--gold);letter-spacing:.3em}
-.boot-in{display:flex;flex-direction:column;align-items:center;gap:18px}
-.boot-in .eyebrow{letter-spacing:.3em}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:transform .9s var(--out),filter .9s var(--out)}
+#boot.gone .boot-in{transform:scale(1.06);filter:blur(8px)}
+.boot-x{font:500 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--accent);padding-left:.42em}
+.boot-t{position:relative;font:italic 400 40px/1.1 var(--serif);color:var(--ink)}
+.boot-t::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(.3);opacity:.5;animation:line 3.2s var(--ease) infinite}
+@keyframes line{50%{transform:scaleX(1);opacity:1}}
+.boot-h{font:400 11px/1 var(--mono);color:var(--faint);letter-spacing:.06em}
+#boot:hover .boot-t::after,#boot:focus-visible .boot-t::after{animation-duration:1.2s}
+#boot:focus-visible{outline-offset:-6px;border-radius:0}
 
-/* the bio card */
-.stage{position:relative;z-index:2;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
-.card{width:100%;max-width:380px}
-@media (min-width:1000px){.stage{place-items:center end;padding-right:9vw}}
-.js .card{opacity:0;transform:translateY(28px) scale(.96)}
-.js .card.show{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .8s var(--out),transform .8s var(--out)}
-.card.show .inner>*{animation:rise .8s var(--out) backwards;animation-delay:calc(.2s + var(--i,0) * 70ms)}
-@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
-.inner{padding:36px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.bar{align-self:stretch;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.status{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+/* ---------- the card ---------- */
+.stage{position:relative;z-index:3;min-height:100dvh;display:grid;place-items:center;padding:28px 16px}
+.card{position:relative;width:100%;max-width:400px;border-radius:28px;background:linear-gradient(180deg,rgb(20 20 23 / .66),rgb(8 8 10 / .74));backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);box-shadow:0 0 0 1px rgb(255 255 255 / .06),inset 0 1px 0 rgb(255 255 255 / .06),0 50px 120px -30px #000}
+.js .card{opacity:0;transform:translateY(24px) scale(.97)}
+.js .card.show{opacity:1;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity 1s var(--out),transform 1s var(--out)}
+.card.show .inner>*{animation:rise .9s var(--out) backwards;animation-delay:calc(.25s + var(--i,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+/* soft light that follows the mouse across the glass */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255 / .07),transparent 70%)}
+.card:hover::after{opacity:1}
+.inner{position:relative;padding:44px 28px 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.avatar-wrap{position:relative;margin-bottom:22px}
+.avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#141416;box-shadow:0 0 0 1px rgb(255 255 255 / .12),0 0 0 7px rgb(255 255 255 / .025),0 20px 44px -10px rgb(255 255 255 / .3)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.avatar-wrap .badge{position:absolute;right:-38px;bottom:-17px;width:76px;height:76px;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgb(0 0 0 / .6))}
+
+h1{font:400 48px/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+.handle{font:400 12.5px var(--mono);color:var(--muted)}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:rgb(255 255 255 / .2)}
+.status{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--sans);color:var(--ink-2)}
 .status i{width:7px;height:7px;border-radius:50%;color:var(--dot,var(--good));background:currentColor;animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 .status.offline i{animation:none}
 
-.avatar{position:relative;width:96px;height:96px;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--surface-strong);font:600 42px var(--hud);color:var(--light);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.avatar-wrap{position:relative;margin-bottom:16px}
-.avatar-wrap .badge{position:absolute;right:-42px;bottom:-19px;width:78px;height:78px;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .5))}
-.avatar-wrap::before,.avatar-wrap::after{content:"";position:absolute;z-index:2;pointer-events:none}
-.avatar-wrap::before{left:-5px;right:2px;top:-11px;height:13px;background:#eef2f7;border-radius:12px 14px 7px 7px / 12px 12px 6px 6px;box-shadow:inset 0 -3px 0 #cfd8e3,0 2px 6px rgb(0 0 0 / .3);transform:rotate(-2deg)}
-.avatar-wrap::after{left:0;right:0;top:0;height:8px;background:radial-gradient(circle 3.5px at 14px 2px,#e2e8f0 95%,transparent),radial-gradient(circle 3px at 82px 2px,#e2e8f0 95%,transparent)}
-
-h1{font:600 30px/1.1 var(--hud);color:var(--light);letter-spacing:.01em;text-shadow:0 0 22px rgb(243 201 122 / .35)}
-.handle{font:13px var(--mono);color:var(--muted);margin-top:4px}
-.typed{margin:14px 0 16px;font:13px var(--mono);color:var(--ink-2);min-height:20px}
-.typed .p{color:var(--info);margin-right:8px}
-.caret{display:inline-block;width:7px;height:1.05em;background:var(--ink-2);margin-left:2px;vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+.typed{margin:18px 0 14px;font:400 13px var(--mono);color:var(--ink-2);min-height:20px}
+.caret{display:inline-block;width:1.5px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
-.tags li:hover{border-color:var(--gold);color:var(--light)}
-.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;margin-bottom:20px}
-.tags li{transition:border-color .4s var(--out),color .4s;padding:4px 9px;border:1px solid var(--line-strong);font:600 11.5px/1.3 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;list-style:none;margin-bottom:26px;font:500 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tags li{transition:color .4s}
+.tags li:hover{color:var(--ink)}
+.tags li+li::before{content:"";display:inline-block;width:3px;height:3px;margin:0 11px;border-radius:50%;background:var(--accent);vertical-align:middle;opacity:.8}
 
-/* now playing (Spotify, read from Discord) */
-.np{align-self:stretch;display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:18px;border:1px solid var(--line-strong);background:rgb(0 0 0 / .25);text-align:left;min-height:66px;transition:border-color .4s var(--out),transform .4s var(--out),background-color .4s}
-a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:translateY(-2px)}
+/* now playing (Spotify via Lanyard) and other Discord activities share one quiet row style */
+.np,.act{align-self:stretch;display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--wash);text-align:left;transition:background-color .4s,transform .5s var(--out)}
+.np{margin-bottom:10px;min-height:76px}
+a.np[href]:hover,.act:hover{background:var(--wash-2);transform:translateY(-2px)}
+.np.idle{display:none}  /* music box only shows while Spotify is playing */
+.np-art,.act-art{position:relative;flex:none;width:52px;height:52px}
+.np-art{display:grid;place-items:center;border-radius:12px;overflow:hidden;background:#141416;color:var(--faint)}
+.np-art img{width:100%;height:100%;object-fit:cover;animation:fade .7s var(--out)}
+@keyframes fade{from{opacity:0;transform:scale(1.08)}}
+.np-art svg{width:20px;height:20px}
+.np-txt,.act-txt{min-width:0;flex:1;display:flex;flex-direction:column}
+.np-src,.act-kind{font:500 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.np-src i{width:6px;height:6px;border-radius:50%;background:var(--good)}
 .eq{display:none;align-items:flex-end;gap:2px;height:10px}
 .np:not(.idle) .eq{display:inline-flex}
 .np:not(.idle) .np-src>i{display:none}
-.eq b{width:2px;height:3px;background:var(--pine);animation:eq .8s ease-in-out infinite alternate}
+.eq b{width:2px;height:3px;border-radius:1px;background:var(--accent);animation:eq .8s ease-in-out infinite alternate}
 .eq b:nth-child(2){animation-delay:-.3s}.eq b:nth-child(3){animation-delay:-.55s}
 @keyframes eq{to{height:10px}}
-.np-art img{animation:fade .6s var(--out)}
-@keyframes fade{from{opacity:0;transform:scale(1.1)}}
-.np-art{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--surface-strong);border:1px solid var(--line);overflow:hidden;color:var(--faint)}
-.np-art img{width:100%;height:100%;object-fit:cover}
-.np-art svg{width:20px;height:20px}
-.np-txt{min-width:0;flex:1;display:flex;flex-direction:column}
-.np-src{font:600 11px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
-.np-src i{width:6px;height:6px;border-radius:50%;background:var(--good)}
-.np.idle{display:none}  /* music box only shows while Spotify is playing */
-.np-song{font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.np-bar{display:none;height:3px;margin-top:7px;background:var(--line-strong)}
+.np-song,.act-name{font-weight:600;font-size:14px;color:var(--ink);margin-top:4px}
+.np-song,.np-artist,.act-txt>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-artist,.act-line{font:400 12px var(--mono);color:var(--muted)}
+.np-bar{display:none;height:2px;margin-top:9px;border-radius:2px;background:rgb(255 255 255 / .08);overflow:hidden}
 .np.timed .np-bar{display:block}
-.np-bar b{display:block;height:100%;width:0;background:var(--sys)}
-.np-artist{font:12px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acts{align-self:stretch;display:flex;flex-direction:column;gap:8px;margin:-8px 0 18px}
+.np-bar b{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+.acts{align-self:stretch;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .acts:empty{display:none}
-.act{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line-strong);background:rgb(0 0 0 / .25);text-align:left;animation:rise .6s var(--out) backwards;transition:border-color .4s var(--out),transform .4s var(--out)}
-.act:hover{border-color:var(--gold);transform:translateY(-2px)}
-.act-art{position:relative;flex:none;width:46px;height:46px}
-.act-art .big{width:100%;height:100%;object-fit:cover;border:1px solid var(--line);background:var(--surface-strong)}
-.act-art .small{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;border:2px solid #17171a;background:var(--surface-strong);object-fit:cover}
-.act-txt{min-width:0;flex:1;display:flex;flex-direction:column}
-.act-txt>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.act-kind{font:600 11px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.act-name{font-weight:600;font-size:14px;color:var(--ink);margin-top:3px}
-.act-line{font:12px var(--mono);color:var(--muted)}
-.act-time{font:12px var(--mono);color:var(--pine)}
-.views{margin-top:16px;display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--faint)}
+.act{animation:rise .7s var(--out) backwards}
+.act-art .big{width:100%;height:100%;object-fit:cover;border-radius:12px;background:#141416}
+.act-art .small{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;border:2px solid #111113;background:#141416;object-fit:cover}
+.act-time{font:400 12px var(--mono);color:var(--accent)}
+
+.icons{display:flex;justify-content:center;gap:10px;margin:16px 0 18px}
+.icons a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);background:var(--wash);transition:color .35s,background-color .35s,transform .5s var(--out),box-shadow .5s var(--out)}
+.icons a:hover{color:var(--accent);background:rgb(255 255 255 / .1);transform:translateY(-3px);box-shadow:0 10px 24px -8px rgb(255 255 255 / .35)}
+.icons a:active{transform:scale(.94)}
+.icons svg{width:18px;height:18px;fill:currentColor;transition:transform .5s var(--out)}
+.icons a:hover svg{transform:scale(1.1)}
+@media (max-width:400px){.inner{padding:38px 20px 22px}.tags{font-size:10px;letter-spacing:.08em}.tags li+li::before{margin:0 7px}.icons{gap:6px}.icons a{width:42px;height:42px}}  /* six icons fit a 375px phone */
+
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;align-self:stretch;min-height:50px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#0a0a0b;font:600 14px/1.2 var(--sans);letter-spacing:.01em;transition:background-color .4s,transform .5s var(--out),box-shadow .5s var(--out)}
+.cta svg{width:16px;height:16px;transition:transform .5s var(--out)}
+.cta:hover{background:#fff;transform:translateY(-2px);box-shadow:0 14px 34px -12px rgb(255 255 255 / .6)}
+.cta:hover svg{transform:translateX(3px)}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible{outline-offset:4px;border-radius:999px}
+
+.views{margin-top:18px;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);color:var(--faint)}
 .views[hidden]{display:none}
-.views svg{width:15px;height:15px;fill:currentColor}
-.icons{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
-.icons a,.icons button{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--control);color:var(--ink-2);transition:border-color .4s var(--out),background-color .4s,color .4s,transform .4s var(--out),box-shadow .4s var(--out)}
-.icons a:hover,.icons button:hover{border-color:var(--gold);background:var(--hover);color:var(--light);transform:translateY(-4px);box-shadow:0 10px 22px rgb(0 0 0 / .4),0 0 18px rgb(243 201 122 / .25)}
-.icons svg{transition:transform .4s var(--out)}
-.icons a:hover svg{transform:scale(1.12)}
-.icons a:active,.icons button:active{transform:scale(.95)}
-.icons svg{width:19px;height:19px;fill:currentColor}
-@media (max-width:400px){.icons{gap:6px}.icons a{width:42px;height:42px}}  /* six icons fit a phone-width card */
-
-
-
+.views svg{width:14px;height:14px;fill:currentColor}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
-<div class="scrim"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="sigil" viewBox="0 0 100 100">
-    <g class="sigil-ring"><circle cx="50" cy="50" r="40" stroke-dasharray="27.9 251.3" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="40" stroke-dasharray="15.4 251.3" transform="rotate(-26 50 50)"/><circle cx="50" cy="50" r="40" stroke-dasharray="25.1 251.3" transform="rotate(20 50 50)"/><circle cx="50" cy="50" r="40" stroke-dasharray="29.3 251.3" transform="rotate(82 50 50)"/><circle cx="50" cy="50" r="40" stroke-dasharray="12.6 251.3" transform="rotate(148 50 50)"/><circle cx="50" cy="50" r="40" stroke-dasharray="26.5 251.3" transform="rotate(192 50 50)"/></g>
-    <polygon class="sigil-hex" points="50.0,29.0 68.2,39.5 68.2,60.5 50.0,71.0 31.8,60.5 31.8,39.5"/>
-    <circle class="sigil-halo" cx="50" cy="50" r="11"/>
-    <circle class="sigil-core" cx="50" cy="50" r="4.5"/>
-  </symbol>
+<!-- the black cat: thin glowing line art, white eyes that follow the mouse and blink -->
+<svg class="cat" viewBox="0 0 1000 1000" aria-hidden="true">
+  <defs>
+    <radialGradient id="iris" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e4e4e8"/><stop offset="1" stop-color="#8a8a92"/></radialGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="almondL"><path d="M262 520Q330 448 398 520Q330 592 262 520Z"/></clipPath>
+    <clipPath id="almondR"><path d="M602 520Q670 448 738 520Q670 592 602 520Z"/></clipPath>
+  </defs>
+  <g class="lines" filter="url(#soft)">
+    <path pathLength="1" style="--d:.1s" d="M500 880C300 880 140 760 140 570C140 450 185 360 235 305L205 95L395 228C450 214 550 214 605 228L795 95L765 305C815 360 860 450 860 570C860 760 700 880 500 880Z"/>
+    <path pathLength="1" style="--d:.7s" d="M248 272L234 152L350 236"/>
+    <path pathLength="1" style="--d:.7s" d="M752 272L766 152L650 236"/>
+    <path pathLength="1" style="--d:1.1s" d="M476 648L524 648L500 672Z"/>
+    <path pathLength="1" style="--d:1.2s" d="M500 672C500 700 482 712 462 708M500 672C500 700 518 712 538 708"/>
+    <g class="whisk l"><path pathLength="1" style="--d:1.3s" d="M420 676L80 628"/><path pathLength="1" style="--d:1.4s" d="M420 690L66 700"/><path pathLength="1" style="--d:1.5s" d="M424 704L100 772"/></g>
+    <g class="whisk r"><path pathLength="1" style="--d:1.3s" d="M580 676L920 628"/><path pathLength="1" style="--d:1.4s" d="M580 690L934 700"/><path pathLength="1" style="--d:1.5s" d="M576 704L900 772"/></g>
+  </g>
+  <g class="eyes" filter="url(#glow)">
+    <g class="eye">
+      <path d="M262 520Q330 448 398 520Q330 592 262 520Z" fill="url(#iris)"/>
+      <g clip-path="url(#almondL)"><g id="pupilL"><ellipse cx="330" cy="520" rx="8" ry="31" fill="#060504"/><circle cx="341" cy="503" r="4" fill="#ffffff" opacity=".85"/></g></g>
+    </g>
+    <g class="eye">
+      <path d="M602 520Q670 448 738 520Q670 592 602 520Z" fill="url(#iris)"/>
+      <g clip-path="url(#almondR)"><g id="pupilR"><ellipse cx="670" cy="520" rx="8" ry="31" fill="#060504"/><circle cx="681" cy="503" r="4" fill="#ffffff" opacity=".85"/></g></g>
+    </g>
+  </g>
 </svg>
+<div class="aura" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <div id="boot" role="button" tabindex="0" aria-label="Enter site">
   <div class="boot-in">
-    <span class="sigil thinking" style="--s:64px;--sw:3.5"><svg><use href="#sigil"/></svg></span>
-    <span class="eyebrow xmas">❄ merry christmas ❄</span>
-    <span class="btn-line">Click to enter</span>
+    <span class="boot-x">❄ merry christmas ❄</span>
+    <span class="boot-t">Click to enter</span>
+    <span class="boot-h">or press enter</span>
   </div>
 </div>
 
 <main class="stage">
-  <section class="frame card" id="card" aria-label="Kaiden">
-    <svg class="lights" id="lights" aria-hidden="true"></svg>
-    <div class="frame-in"><div class="frame-body"><div class="inner">
-      <div class="bar"><span class="eyebrow">kaiden.space</span><span class="status" id="status"><i></i><span id="status-txt">Online</span></span></div>
-
+  <section class="card" id="card" aria-label="Kaiden">
+    <div class="inner">
       <div class="avatar-wrap">
-        <div class="avatar"><img src="avatar.jpg" alt="Kaiden's profile picture" width="96" height="96"></div>
-        <img class="badge" src="badge.gif" alt="" width="64" height="64">
+        <div class="avatar"><img src="avatar.jpg" alt="Kaiden's profile picture" width="104" height="104"></div>
+        <img class="badge" src="badge.gif" alt="" width="76" height="76">
       </div>
 
       <h1>Kaiden</h1>
-      <p class="handle">@imkaidenn</p>
-      <p class="typed" aria-live="polite"><span class="p">&gt;</span><span id="type"></span><span class="caret" aria-hidden="true"></span></p>
+      <div class="meta">
+        <span class="handle">@imkaidenn</span><span class="dot" aria-hidden="true"></span>
+        <span class="status" id="status" aria-live="polite"><i aria-hidden="true"></i><span id="status-txt">Online</span></span>
+      </div>
+      <p class="typed" aria-live="polite"><span id="type"></span><span class="caret" aria-hidden="true"></span></p>
 
       <ul class="tags"><li>UGC creator</li><li>AI &amp; language apps</li><li>EN · AR</li></ul>
 
@@ -241,22 +250,19 @@ a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:
         <a href="https://www.paypal.com/paypalme/1mkaiden" target="_blank" rel="noopener" aria-label="PayPal" title="PayPal"><svg viewBox="0 0 24 24"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.94a.69.69 0 0 0 .682-.584l.032-.205.763-4.83.03-.206a.69.69 0 0 1 .683-.584h.43c2.756 0 4.928-1.12 5.562-4.358.264-1.355.13-2.484-.565-3.274-.212-.24-.475-.437-.785-.6z"/></svg></a>
       </nav>
 
-      <a class="btn-sys" href="https://discord.com/users/422796511902957570" target="_blank" rel="noopener">▶ Say hi on Discord</a>
+      <a class="cta" href="https://discord.com/users/422796511902957570" target="_blank" rel="noopener">Say hi on Discord<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
       <p class="views" id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/></svg><span id="views-n"></span></p>
-
-    </div></div></div>
+    </div>
   </section>
 </main>
 
-
 <script>
 const $ = s => document.querySelector(s);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;  // only gates the card tilt
 const pad = n => String(n).padStart(2, '0');
 
-
-/* typewriter */
+/* typewriter (decorative, runs even with reduce-motion: Kaiden's PC always reports it) */
 const lines = ['ugc creator', 'merry christmas ❄', 'making content for ai & language apps', 'english · arabic', 'welcome to my corner'];
 const out = $('#type');
 let li = 0, ci = 0, del = false;
@@ -269,9 +275,29 @@ function type() {
   setTimeout(type, del ? 30 : 65);
 }
 
-/* enter */
-/* snow: slow, soft flakes drifting over the photo. Runs even with reduce-motion on, because Kaiden's
-   own PC always reports it; it stays light (under 150 dots, paused while the tab is hidden). */
+/* the cat's eyes: pupils ease toward the mouse; with no mouse for a while they wander on their own */
+const pupils = [$('#pupilL'), $('#pupilR')], eyes = document.querySelectorAll('.eye');
+let tx = 0, ty = 0, ex = 0, ey = 0, lastMove = -1e9;
+addEventListener('pointermove', e => {
+  tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; lastMove = performance.now();
+});
+function lookAround(now) {
+  if (now - lastMove > 4000) { tx = Math.sin(now / 2600) * .7; ty = Math.sin(now / 3700) * .5; }
+  ex += (tx - ex) * .05; ey += (ty - ey) * .05;
+  const t = `translate(${(ex * 30).toFixed(2)} ${(ey * 7).toFixed(2)})`;
+  pupils.forEach(p => p.setAttribute('transform', t));
+}
+function blink() {
+  if (document.body.classList.contains('awake')) {
+    eyes.forEach(e => e.classList.add('blink'));
+    setTimeout(() => eyes.forEach(e => e.classList.remove('blink')), 150);
+    if (Math.random() < .25) setTimeout(blink, 380);  // sometimes a double blink
+  }
+  setTimeout(blink, 2600 + Math.random() * 4800);
+}
+setTimeout(blink, 3500);
+
+/* snow: slow, soft flakes. Runs even with reduce-motion on; under 150 dots, paused while the tab is hidden. */
 const cv = $('#snow'), g = cv.getContext('2d');
 let W, H, R, flakes = [], wind = 0, windTo = 0;
 addEventListener('pointermove', e => { windTo = (e.clientX / innerWidth - .5) * 1.4; });  // snow drifts toward the mouse
@@ -284,17 +310,18 @@ function resize() {
 function newFlake(anywhere) {
   const z = Math.random();
   return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8 * R, z, t: Math.random() * 6.3,
-           vy: (.25 + z * .8) * R, r: (.7 + z * 1.9) * R };
+           vy: (.25 + z * .8) * R, r: (.6 + z * 1.7) * R };
 }
-function frame() {
+function frame(now) {
   if (!document.hidden) {
+    lookAround(now || 0);
     wind += (windTo - wind) * .02;
     g.clearRect(0, 0, W, H);
     for (const f of flakes) {
       f.t += .01; f.y += f.vy; f.x += Math.sin(f.t) * .35 * R - .1 * R + wind * (.4 + f.z) * R;
       if (f.x < -10 * R) f.x += W + 20 * R; else if (f.x > W + 10 * R) f.x -= W + 20 * R;
       if (f.y > H + 10 * R) Object.assign(f, newFlake(false));
-      g.fillStyle = `rgba(255,255,255,${.25 + f.z * .5})`;
+      g.fillStyle = `rgba(255,255,255,${.18 + f.z * .45})`;
       g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill();
     }
   }
@@ -336,6 +363,7 @@ function assetUrl(a, img) {
   if (img.startsWith('spotify:')) return 'https://i.scdn.co/image/' + img.slice(8);
   return a.application_id ? `https://cdn.discordapp.com/app-assets/${a.application_id}/${img}.png` : '';
 }
+// activity strings are untrusted: build with createElement + textContent only, never innerHTML
 const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; };
 function showActivities(list) {
   list = list.filter(a => a.type !== 4 && a.name !== 'Spotify');  // custom status and Spotify are shown elsewhere
@@ -394,29 +422,13 @@ setInterval(() => {
 }, 1000);
 poll(); setInterval(poll, 15000);
 
-/* fairy lights: a sagging wire with a bulb under each dip, sized to the card */
-const card = $('#card'), lightsSvg = $('#lights');
-function stringLights() {
-  const w = card.offsetWidth, n = Math.max(6, Math.round(w / 42)), step = w / n, colors = ['--gold', '--berry', '--pine', '--ice'];
-  let wire = 'M0 4', bulbs = '';
-  for (let k = 0; k < n; k++) {
-    const x = k * step, mid = x + step / 2;
-    const q = step / 4;  // smooth sine-like dips, no sharp joins
-    wire += ` C${x + q} 4 ${mid - q} 18 ${mid} 18 C${mid + q} 18 ${x + step - q} 4 ${x + step} 4`;
-    bulbs += `<rect class="cap" x="${mid - 2.5}" y="17" width="5" height="5" rx="1"/>`
-           + `<ellipse class="bulb" cx="${mid}" cy="28" rx="4.6" ry="6.4" style="color:var(${colors[k % 4]});--d:${(-k * .7) % 2.8}s"/>`;
-  }
-  lightsSvg.setAttribute('viewBox', `0 0 ${w} 44`);
-  lightsSvg.innerHTML = `<path d="${wire}"/>${bulbs}`;
-}
-stringLights(); addEventListener('resize', stringLights);
-
-/* stagger the card's rows in; tilt the card and move the glass light with the mouse */
+/* stagger the card's rows in; tilt the card (large motion, so gated on reduce-motion) and move the glass light */
+const card = $('#card');
 [...document.querySelectorAll('.inner > *')].forEach((el, i) => el.style.setProperty('--i', i));
 card.addEventListener('pointermove', e => {
   const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
   card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
-  if (!still && e.pointerType === 'mouse') { card.style.setProperty('--ry', (x - .5) * 8 + 'deg'); card.style.setProperty('--rx', (.5 - y) * 8 + 'deg'); }
+  if (!still && e.pointerType === 'mouse') { card.style.setProperty('--ry', (x - .5) * 6 + 'deg'); card.style.setProperty('--rx', (.5 - y) * 6 + 'deg'); }
 });
 card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
 
@@ -435,15 +447,18 @@ card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0d
   } catch { /* counter down: leave it hidden */ }
 })();
 
+let entered = false;
 function enter() {
+  if (entered) return;  // Enter then Space/click during the fade would start a second typewriter
+  entered = true;
   $('#boot').classList.add('gone');
-  $('#card').classList.add('show');
-  still ? (out.textContent = lines[0]) : type();
+  document.body.classList.add('awake');  // the cat wakes up: lines draw in, eyes open
+  card.classList.add('show');
+  type();
 }
 $('#boot').addEventListener('click', enter, { once: true });
 $('#boot').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } });
 $('#boot').focus();
-
 </script>
 </body>
 </html>
