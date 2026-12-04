@@ -116,8 +116,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .avatar-wrap{position:relative;margin-bottom:16px}
 .avatar-wrap .sigil{position:absolute;right:-12px;bottom:-12px}
 .avatar-wrap::before,.avatar-wrap::after{content:"";position:absolute;z-index:2;pointer-events:none}
-.avatar-wrap::before{left:-5px;right:2px;top:-8px;height:15px;background:#eef2f7;border-radius:12px 14px 7px 7px / 12px 12px 6px 6px;box-shadow:inset 0 -3px 0 #cfd8e3,0 2px 6px rgb(0 0 0 / .3);transform:rotate(-2deg)}
-.avatar-wrap::after{left:0;right:0;top:4px;height:12px;background:radial-gradient(circle 4px at 16px 4px,#e2e8f0 95%,transparent),radial-gradient(circle 5px at 48px 5px,#e2e8f0 95%,transparent),radial-gradient(circle 3.5px at 74px 3px,#e2e8f0 95%,transparent)}
+.avatar-wrap::before{left:-5px;right:2px;top:-11px;height:13px;background:#eef2f7;border-radius:12px 14px 7px 7px / 12px 12px 6px 6px;box-shadow:inset 0 -3px 0 #cfd8e3,0 2px 6px rgb(0 0 0 / .3);transform:rotate(-2deg)}
+.avatar-wrap::after{left:0;right:0;top:0;height:8px;background:radial-gradient(circle 3.5px at 14px 2px,#e2e8f0 95%,transparent),radial-gradient(circle 3px at 82px 2px,#e2e8f0 95%,transparent)}
 
 h1{font:600 30px/1.1 var(--hud);color:var(--light);letter-spacing:.01em;text-shadow:0 0 22px rgb(243 201 122 / .35)}
 .handle{font:13px var(--mono);color:var(--muted);margin-top:4px}
@@ -197,8 +197,7 @@ a.np[href]:hover{border-color:var(--pine);background:rgb(0 0 0 / .35);transform:
       <div class="bar"><span class="eyebrow">kaiden.space</span><span class="status"><i></i>Online</span></div>
 
       <div class="avatar-wrap">
-        <!-- To use a photo: add avatar.jpg to the repo and replace K with <img src="avatar.jpg" alt=""> -->
-        <div class="avatar" aria-hidden="true">K</div>
+        <div class="avatar"><img src="avatar.jpg" alt="Kaiden's profile picture" width="96" height="96"></div>
         <span class="sigil" style="--s:32px"><svg><use href="#sigil"/></svg></span>
       </div>
 
